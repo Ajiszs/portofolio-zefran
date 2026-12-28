@@ -1,0 +1,44 @@
+---
+import { site } from '../data/site';
+import T from './T.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap foot-bar">
+    <p class="meta">© {year} {site.name} · Universitas Indonesia</p>
+    <ul class="meta socials" aria-label="Links">
+      <li><a class="link" href={`mailto:${site.email}`}>Email</a></li>
+      <li><a class="link" href={site.whatsapp.url} rel="me noopener" target="_blank">WhatsApp</a></li>
+    </ul>
+    <a href="#top" class="meta link back">
+      <T id="Ke atas" en="Back to top" /> <span class="arrow up" aria-hidden="true">↑</span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 22px;
+  }
+  .foot-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+  }
+  .socials {
+    display: flex;
+    gap: 24px;
+  }
+  .socials a,
+  .back {
+    color: var(--bone);
+  }
+  .back:hover .up {
+    transform: translateY(-2px);
+  }
+</style>

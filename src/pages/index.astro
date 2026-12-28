@@ -1,0 +1,466 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import VideoArchive from '../components/VideoArchive.astro';
+import T from '../components/T.astro';
+import { site, experiences } from '../data/site';
+import { getProjects, isFilm, pad } from '../lib/projects';
+
+import heroWide from '../assets/projects/rtc-short-horror/horror-01.jpg';
+import heroTall from '../assets/projects/rtc-short-horror/horror-02.jpg';
+import showreelPoster from '../assets/projects/showreel-2026/showreel-cover.jpg';
+
+const projects = await getProjects();
+const numbers = new Map(projects.map((p, i) => [p.id, i + 1]));
+
+const flagshipFilms = projects.filter((p) => p.id === 'lain-waktu' || p.id === 'creation-of-mind');
+const otherFilms = projects
+  .filter((p) => isFilm(p) && p.id !== 'showreel-2026' && p.id !== 'lain-waktu' && p.id !== 'creation-of-mind')
+  .slice(0, 6);
+const photoWork = projects.filter((p) => !isFilm(p)).slice(0, 4);
+
+const wide = await getImage({ src: heroWide, widths: [900, 1400], format: 'webp', quality: 84 });
+const tall = await getImage({ src: heroTall, widths: [600, 960], format: 'webp', quality: 84 });
+---
+
+<BaseLayout>
+  <!-- ============ HERO (COMPACT, ZERO WASTED SPACE) ============ -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <p class="meta hero-kicker">
+        <span class="sage-dot" aria-hidden="true"></span>
+        <T id="Portofolio · 2026" en="Portfolio · 2026" />
+      </p>
+
+      <div class="hero-main">
+        <h1 id="hero-title" class="display hero-name">Zefran Azis</h1>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <p class="hero-role">
+          <T id="Videografi, Editing & Fotografi" en="Videography, Editing & Photography" />
+        </p>
+        <p class="hero-intro">
+          <T
+            id="Mahasiswa S1 Teknik Komputer Universitas Indonesia. Kumpulan karya film pendek, pencahayaan, dokumentasi, motion graphics, dan fotografi."
+            en="Computer Engineering undergraduate at Universitas Indonesia. Selected short films, lighting studies, documentation, motion graphics, and photography."
+          />
+        </p>
+
+        <div class="hero-actions">
+          <a href="#cuplikan" class="btn-primary meta">
+            <T id="Cuplikan Hasil Edit" en="Watch Showreel" /> <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#semua-video" class="link meta hero-secondary">
+            <T id="18 Video Arsip" en="18 Video Archive" /> <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="meta hero-foot">
+        <T id="Depok · Tersedia Magang Jan–Feb 2027" en="Depok, ID · Available Jan–Feb 2027" />
+      </p>
+    </div>
+
+    <a href="#cuplikan" class="hero-media" aria-label="Cuplikan Hasil Edit">
+      <picture>
+        <source media="(max-width: 760px)" srcset={tall.srcSet.attribute} sizes="100vw" type="image/webp" />
+        <img
+          src={wide.src}
+          srcset={wide.srcSet.attribute}
+          sizes="(max-width: 760px) 100vw, 56vw"
+          alt="Frame pencahayaan single softbox Zefran Azis"
+          fetchpriority="high"
+          decoding="async"
+          width={heroWide.width}
+          height={heroWide.height}
+        />
+      </picture>
+    </a>
+  </section>
+
+  <!-- ============ 01 · CUPLIKAN HASIL EDIT ============ -->
+  <section id="cuplikan" class="section border-top" aria-labelledby="reel-title">
+    <div class="wrap">
+      <div class="sec-bar">
+        <div class="sec-left">
+          <span class="meta num">01</span>
+          <h2 id="reel-title" class="display h-lg">
+            <T id="Cuplikan Hasil Edit" en="Editing Showreel" />
+          </h2>
+        </div>
+        <div class="sec-right">
+          <span class="meta">01:33 · 24fps</span>
+          <a href="/work/showreel-2026/" class="link meta">
+            <T id="Detail" en="Details" /> <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reel-box" data-reveal>
+        <VideoPlayer
+          provider="file"
+          id="/video/showreel-2026.mp4"
+          ratio="16 / 9"
+          title="Cuplikan Hasil Edit — Zefran Azis"
+          poster={showreelPoster}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · PROYEK PILIHAN (FILM & VIDEO) ============ -->
+  <section class="section border-top" aria-labelledby="films-title">
+    <div class="wrap">
+      <div class="sec-bar">
+        <div class="sec-left">
+          <span class="meta num">02</span>
+          <h2 id="films-title" class="display h-lg">
+            <T id="Film Pendek & Proyek Pilihan" en="Short Films & Selected Work" />
+          </h2>
+        </div>
+        <div class="sec-right">
+          <a href="/work/?filter=film" class="link meta">
+            <T id="Semua proyek" en="All projects" /> <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="featured-stack">
+        <ProjectGrid projects={flagshipFilms} numbers={numbers} cols={2} />
+        <ProjectGrid projects={otherFilms} numbers={numbers} cols={3} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · SEMUA VIDEO (18 VIDEO EXPORTED) ============ -->
+  <section id="semua-video" class="section border-top" aria-labelledby="varch-title">
+    <div class="wrap">
+      <div class="sec-bar">
+        <div class="sec-left">
+          <span class="meta num">03</span>
+          <h2 id="varch-title" class="display h-lg">
+            <T id="Arsip Lengkap Video" en="Full Video Archive" />
+          </h2>
+        </div>
+        <div class="sec-right">
+          <span class="meta">
+            <T id="18 video · klik untuk putar" en="18 videos · click to play" />
+          </span>
+        </div>
+      </div>
+
+      <VideoArchive />
+    </div>
+  </section>
+
+  <!-- ============ 04 · FOTOGRAFI ============ -->
+  <section class="section border-top" aria-labelledby="photo-title">
+    <div class="wrap">
+      <div class="sec-bar">
+        <div class="sec-left">
+          <span class="meta num">04</span>
+          <h2 id="photo-title" class="display h-lg">
+            <T id="Arsip Fotografi" en="Photography" />
+          </h2>
+        </div>
+        <div class="sec-right">
+          <a href="/work/?filter=photography" class="link meta">
+            <T id="Semua foto" en="All photos" /> <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <ProjectGrid projects={photoWork} numbers={numbers} cols={4} />
+    </div>
+  </section>
+
+  <!-- ============ 05 · PENGALAMAN & KONTAK (COMPACT 2-COL) ============ -->
+  <section class="section exp-contact" aria-labelledby="exp-title">
+    <div class="wrap ec-grid">
+      <div class="ec-left" data-reveal>
+        <div class="sec-bar compact-bar">
+          <div class="sec-left">
+            <span class="meta num">05</span>
+            <h2 id="exp-title" class="display h-md">
+              <T id="Pengalaman Kreatif" en="Creative Experience" />
+            </h2>
+          </div>
+          <a href="/about/" class="link meta">
+            <T id="Profil" en="About" /> <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <ul class="exp-list">
+          {
+            experiences.map((item) => (
+              <li class="exp-row">
+                <span class="exp-role"><T id={item.roleId} en={item.roleEn} /></span>
+                <span class="exp-org"><T id={item.orgId} en={item.orgEn} /></span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="meta gear-line">
+          <T
+            id="Sony α6400 · Lensa Kit · 35mm Meike · DaVinci Resolve Studio · After Effects · Premiere Pro · Lightroom"
+            en="Sony α6400 · Kit Lens · 35mm Meike · DaVinci Resolve Studio · After Effects · Premiere Pro · Lightroom"
+          />
+        </p>
+      </div>
+
+      <div class="ec-right" data-reveal style="--delay:80ms">
+        <p class="meta"><span class="num">06</span> <T id="Kontak" en="Contact" /></p>
+        <h2 class="display h-md contact-title">
+          <T id="Siap berkarya" en="Ready to create" /> <span class="accent"><T id="di 2027." en="in 2027." /></span>
+        </h2>
+        <p class="contact-sub">
+          <T
+            id="Tersedia penuh Jan–Feb 2027 di area UI Depok & Jakarta."
+            en="Available full-time Jan–Feb 2027 in UI Depok & Jakarta."
+          />
+        </p>
+        <ul class="channels">
+          <li>
+            <span class="meta">Email</span>
+            <a class="channel" href={`mailto:${site.email}`}>
+              <span>{site.email}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <span class="meta">WhatsApp</span>
+            <a class="channel" href={site.whatsapp.url} target="_blank" rel="me noopener">
+              <span>{site.whatsapp.handle}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .border-top {
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---------- Compact Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(20px, 3vw, 44px);
+    padding-block: clamp(20px, 2.8vw, 34px) clamp(28px, 3.6vw, 48px);
+    align-items: center;
+  }
+  .hero-text {
+    display: grid;
+    gap: 18px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sage-bright);
+  }
+  .sage-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--sage);
+    display: inline-block;
+  }
+  .hero-main {
+    display: grid;
+    gap: 12px;
+  }
+  .hero-name {
+    font-size: clamp(38px, 4.4vw, 66px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .hero-rule {
+    width: 38px;
+    height: 2px;
+    background: var(--sage);
+    display: block;
+  }
+  .hero-role {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--bone);
+  }
+  .hero-intro {
+    color: var(--bone-dim);
+    max-width: 44ch;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-top: 6px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: var(--sage);
+    color: var(--obsidian);
+    font-weight: 700;
+    transition: background-color 220ms;
+  }
+  .btn-primary:hover {
+    background: var(--sage-bright);
+  }
+  .hero-secondary {
+    color: var(--bone);
+  }
+  .hero-foot {
+    color: var(--bone-faint);
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--obsidian-2);
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 900ms var(--ease);
+  }
+  .hero-media:hover img {
+    transform: scale(1.02);
+  }
+
+  /* ---------- Tight Section Bar ---------- */
+  .sec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px 24px;
+    margin-bottom: clamp(20px, 2.5vw, 28px);
+  }
+  .sec-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .sec-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .sec-right .link {
+    color: var(--bone);
+  }
+
+  /* ---------- Showreel ---------- */
+  .reel-box {
+    max-width: 1080px;
+  }
+
+  /* ---------- Selected Stack ---------- */
+  .featured-stack {
+    display: grid;
+    gap: 26px;
+  }
+
+  /* ---------- Experience & Contact Band ---------- */
+  .exp-contact {
+    background: var(--obsidian-2);
+    border-top: 1px solid var(--line);
+  }
+  .ec-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 36px 48px;
+    align-items: start;
+  }
+  .compact-bar {
+    margin-bottom: 16px;
+  }
+  .exp-list {
+    border-top: 1px solid var(--line);
+  }
+  .exp-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 34%) 1fr;
+    gap: 4px 16px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .exp-role {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--bone);
+  }
+  .exp-org {
+    font-size: 13px;
+    color: var(--bone-dim);
+  }
+  .gear-line {
+    margin-top: 16px;
+    padding-left: 12px;
+    border-left: 2px solid var(--sage);
+    color: var(--bone-dim);
+    letter-spacing: 0.08em;
+  }
+  .ec-right {
+    display: grid;
+    gap: 12px;
+    padding: 22px;
+    background: var(--obsidian);
+    border: 1px solid var(--line);
+  }
+  .contact-title .accent {
+    color: var(--sage);
+  }
+  .contact-sub {
+    font-size: 13.5px;
+    color: var(--bone-dim);
+  }
+  .channels {
+    display: grid;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .channels li {
+    display: grid;
+    gap: 3px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  .channel {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    transition: color 220ms;
+    overflow-wrap: anywhere;
+  }
+  .channel:hover {
+    color: var(--sage-bright);
+  }
+
+  @media (max-width: 900px) {
+    .hero,
+    .ec-grid {
+      grid-template-columns: 1fr;
+    }
+    .exp-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

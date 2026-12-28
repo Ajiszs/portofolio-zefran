@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import T from '../components/T.astro';
+import { site, experiences } from '../data/site';
+import portrait from '../assets/about/portrait.jpg';
+---
+
+<BaseLayout title="Profil / About" description={`Profil ${site.name} — videografer, editor, dan fotografer di Universitas Indonesia.`}>
+  <section class="wrap about-head">
+    <div class="head-text">
+      <p class="meta kicker"><span class="num">01</span> <T id="Profil" en="About" /></p>
+      <h1 class="display h-xl name">
+        <T id="Halo, saya" en="Hi, I’m" /> <span class="accent">Zefran.</span>
+      </h1>
+      <p class="lede intro">
+        <T
+          id="Mahasiswa S1 Teknik Komputer FTUI (Angkatan 2025), domisili Depok. Aktif memegang kamera, menata cahaya, dan mengedit untuk film pendek, organisasi kampus, brand lokal, hingga dokumentasi acara sejak 2020."
+          en="Computer Engineering undergraduate at Universitas Indonesia (Class of 2025) based in Depok. Active behind the camera, lighting setups, and editing suites for short films, campus organizations, local brands, and event coverage since 2020."
+        />
+      </p>
+    </div>
+    <div class="portrait">
+      <Photo src={portrait} alt="Zefran Azis" sizes="(max-width: 760px) 100vw, 32vw" ratio="4 / 5" eager />
+    </div>
+  </section>
+
+  <section class="wrap about-section" aria-labelledby="exp-heading">
+    <h2 id="exp-heading" class="meta col-title">
+      <span class="num">02</span> <T id="Pengalaman Kreatif" en="Creative Experience" />
+    </h2>
+    <ul class="exp-table">
+      {
+        experiences.map((item) => (
+          <li>
+            <span class="role"><T id={item.roleId} en={item.roleEn} /></span>
+            <span class="org"><T id={item.orgId} en={item.orgEn} /></span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap about-section" aria-labelledby="tools-heading">
+    <h2 id="tools-heading" class="meta col-title">
+      <span class="num">03</span> <T id="Perangkat & Info" en="Gear & Info" />
+    </h2>
+    <dl class="facts">
+      <div>
+        <dt class="meta"><T id="Fokus" en="Focus" /></dt>
+        <dd><T id="Videografi, Editing Film, Pencahayaan, Fotografi" en="Videography, Film Editing, Lighting, Photography" /></dd>
+      </div>
+      <div>
+        <dt class="meta"><T id="Pendidikan" en="Education" /></dt>
+        <dd><T id={`${site.university} (Angkatan 2025)`} en={`${site.universityEn} (Class of 2025)`} /></dd>
+      </div>
+      <div>
+        <dt class="meta"><T id="Kamera & Lensa" en="Camera & Lenses" /></dt>
+        <dd><T id="Sony α6400, lensa kit, 35mm Meike" en="Sony α6400, kit lens, 35mm Meike" /></dd>
+      </div>
+      <div>
+        <dt class="meta">Software</dt>
+        <dd>DaVinci Resolve Studio, Adobe After Effects, Premiere Pro, Lightroom Classic, Photoshop</dd>
+      </div>
+      <div>
+        <dt class="meta"><T id="Domisili" en="Location" /></dt>
+        <dd><T id={site.location} en={site.locationEn} /></dd>
+      </div>
+      <div>
+        <dt class="meta"><T id="Kontak" en="Contact" /></dt>
+        <dd><a class="link" href="/contact/"><T id="Hubungi saya →" en="Get in touch →" /></a></dd>
+      </div>
+    </dl>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-head {
+    display: grid;
+    grid-template-columns: 1.4fr 0.72fr;
+    gap: 28px 48px;
+    padding-block: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+  .head-text {
+    display: grid;
+    gap: 14px;
+  }
+  .kicker {
+    display: inline-flex;
+    gap: 10px;
+  }
+  .name .accent {
+    color: var(--sage);
+  }
+  .intro {
+    color: var(--bone-dim);
+    max-width: 50ch;
+  }
+
+  .about-section {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 18px 36px;
+    padding-block: clamp(28px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .col-title {
+    display: inline-flex;
+    gap: 10px;
+  }
+
+  .exp-table {
+    border-top: 1px solid var(--line);
+  }
+  .exp-table li {
+    display: grid;
+    grid-template-columns: minmax(180px, 34%) 1fr;
+    gap: 6px 20px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .exp-table .role {
+    font-weight: 600;
+    color: var(--bone);
+    font-size: 14.5px;
+  }
+  .exp-table .org {
+    color: var(--bone-dim);
+    font-size: 14px;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 12em 1fr;
+    gap: 10px;
+    padding-block: 11px;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .facts div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .facts dd {
+    color: var(--bone);
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 820px) {
+    .about-head,
+    .about-section {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      max-width: 280px;
+    }
+    .exp-table li,
+    .facts div {
+      grid-template-columns: 1fr;
+      gap: 3px;
+    }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import Photo from './Photo.astro';
+import FilmFrame from './FilmFrame.astro';
+import { pad, mediumYear, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  number: number;
+  sizes: string;
+  eager?: boolean;
+  ratio?: string;
+}
+
+const { project, number, sizes, eager, ratio = '16 / 10' } = Astro.props;
+const { data } = project;
+const cover = data.cover;
+---
+
+<article class="card" data-categories={data.categories.join(' ')}>
+  <a href={`/work/${project.id}/`} class="card-link">
+    <div class="card-media">
+      {
+        cover ? (
+          <Photo src={cover} alt={data.coverAlt} sizes={sizes} ratio={ratio} eager={eager} transitionName={`cover-${project.id}`} />
+        ) : (
+          <FilmFrame ratio={ratio} />
+        )
+      }
+    </div>
+    <div class="card-meta">
+      <span class="num">{pad(number)}</span>
+      <div class="card-text">
+        <h3 class="card-title">{data.title}</h3>
+        <p class="meta card-sub">{mediumYear(project)}</p>
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .card-link {
+    display: block;
+  }
+  .card-media {
+    overflow: hidden;
+    background: var(--obsidian-2);
+  }
+  .card-media :global(img) {
+    object-position: 50% 28%;
+    transition: transform 900ms var(--ease);
+  }
+  .card-link:hover .card-media :global(img) {
+    transform: scale(1.03);
+  }
+  .card-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-top: 10px;
+  }
+  .num {
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .card-text {
+    display: grid;
+    gap: 2px;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(15.5px, 1.15vw, 18px);
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+    transition: color 240ms;
+  }
+  .card-sub {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .card-link:hover .card-title {
+    color: var(--sage-bright);
+  }
+</style>

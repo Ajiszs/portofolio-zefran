@@ -1,0 +1,60 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+  numbers: Map<string, number>;
+  eagerFirst?: boolean;
+  cols?: 2 | 3 | 4;
+}
+
+const { projects, numbers, eagerFirst = false, cols = 3 } = Astro.props;
+---
+
+<div class:list={['pgrid', `cols-${cols}`]}>
+  {
+    projects.map((project, i) => (
+      <div class="cell" data-reveal style={i % 3 ? `--delay:${(i % 3) * 60}ms` : undefined}>
+        <ProjectCard
+          project={project}
+          number={numbers.get(project.id) ?? i + 1}
+          sizes={cols === 2 ? '(max-width: 760px) 100vw, 48vw' : '(max-width: 760px) 100vw, 32vw'}
+          eager={eagerFirst && i < 3}
+        />
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .pgrid {
+    display: grid;
+    gap: 24px 18px;
+  }
+  .cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cell[hidden] {
+    display: none;
+  }
+  @media (max-width: 960px) {
+    .cols-3,
+    .cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .cols-2,
+    .cols-3,
+    .cols-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

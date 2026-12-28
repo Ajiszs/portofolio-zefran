@@ -1,0 +1,106 @@
+---
+import { site } from '../data/site';
+import T from './T.astro';
+
+interface Props {
+  headingLevel?: 'h1' | 'h2';
+  number?: string;
+}
+
+const { headingLevel = 'h2', number } = Astro.props;
+const Heading = headingLevel;
+---
+
+<section class="contact wrap" aria-labelledby="contact-heading">
+  <div class="contact-grid">
+    <div class="contact-left" data-reveal>
+      <p class="meta label">
+        {number && <span class="num">{number}</span>} <T id="Kontak" en="Contact" />
+      </p>
+      <Heading id="contact-heading" class="display h-lg headline">
+        <T id="Siap berkarya" en="Ready to create" /> <span class="accent"><T id="di 2027." en="in 2027." /></span>
+      </Heading>
+      <p class="invite">
+        <T
+          id="Tersedia untuk magang Jan–Feb 2027, proyek videografi, editing, film pendek, dan dokumentasi di area UI Depok & Jakarta."
+          en="Available for Jan–Feb 2027 internships, videography, film editing, and documentation around UI Depok & Jakarta."
+        />
+      </p>
+    </div>
+
+    <ul class="channels" data-reveal style="--delay:80ms">
+      <li>
+        <span class="meta">Email</span>
+        <a class="channel" href={`mailto:${site.email}`}>
+          <span>{site.email}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <span class="meta">WhatsApp</span>
+        <a class="channel" href={site.whatsapp.url} target="_blank" rel="me noopener">
+          <span>{site.whatsapp.handle}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: var(--section);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 48px;
+    align-items: end;
+  }
+  .contact-left {
+    display: grid;
+    gap: 12px;
+  }
+  .label {
+    display: inline-flex;
+    gap: 10px;
+  }
+  .headline .accent {
+    color: var(--sage);
+  }
+  .invite {
+    color: var(--bone-dim);
+    max-width: 44ch;
+    font-size: 14.5px;
+  }
+  .channels {
+    display: grid;
+    gap: 14px;
+  }
+  .channels li {
+    display: grid;
+    gap: 4px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .channel {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(18px, 1.8vw, 26px);
+    letter-spacing: -0.02em;
+    transition: color 240ms;
+    overflow-wrap: anywhere;
+  }
+  .channel:hover {
+    color: var(--sage-bright);
+  }
+  @media (max-width: 760px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

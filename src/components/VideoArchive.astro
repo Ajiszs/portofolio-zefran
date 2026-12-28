@@ -1,0 +1,350 @@
+---
+import { exportedVideos } from '../data/site';
+import T from './T.astro';
+
+const counts = {
+  all: exportedVideos.length,
+  film: exportedVideos.filter((v) => v.cat === 'film').length,
+  visual: exportedVideos.filter((v) => v.cat === 'visual').length,
+  vlog: exportedVideos.filter((v) => v.cat === 'vlog').length,
+  motion: exportedVideos.filter((v) => v.cat === 'motion').length,
+};
+---
+
+<div class="varch" data-video-archive>
+  <div class="varch-filters" role="group" aria-label="Filter video">
+    <button type="button" class="v-tab" data-vcat="all" aria-pressed="true">
+      <span class="v-dot" aria-hidden="true"></span>
+      <T id="Semua" en="All" /> <span class="v-cnt">{counts.all}</span>
+    </button>
+    <button type="button" class="v-tab" data-vcat="film" aria-pressed="false">
+      <span class="v-dot" aria-hidden="true"></span>
+      <T id="Film Pendek" en="Short Films" /> <span class="v-cnt">{counts.film}</span>
+    </button>
+    <button type="button" class="v-tab" data-vcat="visual" aria-pressed="false">
+      <span class="v-dot" aria-hidden="true"></span>
+      <T id="Visual & Reel" en="Visual & Reels" /> <span class="v-cnt">{counts.visual}</span>
+    </button>
+    <button type="button" class="v-tab" data-vcat="vlog" aria-pressed="false">
+      <span class="v-dot" aria-hidden="true"></span>
+      <T id="Vlog & Dokumenter" en="Vlog & Docs" /> <span class="v-cnt">{counts.vlog}</span>
+    </button>
+    <button type="button" class="v-tab" data-vcat="motion" aria-pressed="false">
+      <span class="v-dot" aria-hidden="true"></span>
+      Motion <span class="v-cnt">{counts.motion}</span>
+    </button>
+  </div>
+
+  <div class="varch-grid">
+    {
+      exportedVideos.map((v) => (
+        <button
+          type="button"
+          class="v-card"
+          data-cat={v.cat}
+          data-src={v.src}
+          data-poster={v.thumb}
+          data-title-id={v.titleId}
+          data-title-en={v.titleEn}
+          data-note-id={v.noteId}
+          data-note-en={v.noteEn}
+          data-meta={`${v.duration} · ${v.ratio}`}
+        >
+          <span class="v-thumb">
+            <img src={v.thumb} alt={v.titleId} loading="lazy" decoding="async" />
+            <span class="v-play" aria-hidden="true">
+              <span class="v-tri"></span>
+            </span>
+            <span class="v-dur">{v.duration}</span>
+          </span>
+          <span class="v-info">
+            <span class="v-title"><T id={v.titleId} en={v.titleEn} /></span>
+            <span class="v-tag"><T id={v.tagId} en={v.tagEn} /> · {v.ratio}</span>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <dialog class="v-modal" id="varch-modal" aria-label="Video player">
+    <div class="v-modal-inner">
+      <div class="v-modal-head">
+        <div>
+          <p class="meta v-modal-meta" id="vm-meta"></p>
+          <h3 class="v-modal-title" id="vm-title"></h3>
+        </div>
+        <button type="button" class="v-close meta" id="vm-close" aria-label="Tutup / Close">
+          <T id="Tutup ✕" en="Close ✕" />
+        </button>
+      </div>
+      <div class="v-modal-stage">
+        <video id="vm-video" controls playsinline preload="metadata"></video>
+      </div>
+      <p class="v-modal-note" id="vm-note"></p>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-video-archive]');
+  if (root) {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('.v-tab');
+    const cards = root.querySelectorAll<HTMLButtonElement>('.v-card');
+    const dialog = root.querySelector<HTMLDialogElement>('#varch-modal');
+    const video = root.querySelector<HTMLVideoElement>('#vm-video');
+    const titleEl = root.querySelector<HTMLElement>('#vm-title');
+    const metaEl = root.querySelector<HTMLElement>('#vm-meta');
+    const noteEl = root.querySelector<HTMLElement>('#vm-note');
+    const closeBtn = root.querySelector<HTMLButtonElement>('#vm-close');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.dataset.vcat || 'all';
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        cards.forEach((c) => {
+          c.hidden = cat !== 'all' && c.dataset.cat !== cat;
+        });
+      });
+    });
+
+    function closeModal() {
+      if (!dialog || !video) return;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      if (dialog.open) dialog.close();
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (!dialog || !video) return;
+        const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+        if (titleEl) titleEl.textContent = lang === 'en' ? (card.dataset.titleEn || '') : (card.dataset.titleId || '');
+        if (noteEl) noteEl.textContent = lang === 'en' ? (card.dataset.noteEn || '') : (card.dataset.noteId || '');
+        if (metaEl) metaEl.textContent = card.dataset.meta || '';
+        video.poster = card.dataset.poster || '';
+        video.src = card.dataset.src || '';
+        dialog.showModal();
+        video.play().catch(() => {});
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) closeModal();
+    });
+    dialog?.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeModal();
+    });
+  }
+</script>
+
+<style>
+  .varch-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .v-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding-block: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    transition: color 220ms;
+  }
+  .v-tab:hover,
+  .v-tab[aria-pressed='true'] {
+    color: var(--bone);
+  }
+  .v-dot {
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--bone-faint);
+    transition: background-color 220ms, border-color 220ms;
+  }
+  .v-tab[aria-pressed='true'] .v-dot {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+  .v-cnt {
+    font-size: 9.5px;
+    color: var(--bone-faint);
+  }
+  .v-tab[aria-pressed='true'] .v-cnt {
+    color: var(--sage-bright);
+  }
+
+  .varch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  .v-card {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 8px;
+  }
+  .v-card[hidden] {
+    display: none;
+  }
+  .v-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: var(--obsidian-2);
+    overflow: hidden;
+  }
+  .v-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transition: transform 700ms var(--ease), opacity 300ms;
+  }
+  .v-card:hover .v-thumb img {
+    transform: scale(1.03);
+    opacity: 0.85;
+  }
+  .v-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity 240ms var(--ease);
+    background: rgb(11 13 12 / 0.28);
+  }
+  .v-card:hover .v-play,
+  .v-card:focus-visible .v-play {
+    opacity: 1;
+  }
+  .v-tri {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: rgb(11 13 12 / 0.82);
+    border: 1px solid var(--sage);
+  }
+  .v-tri::after {
+    content: '';
+    display: block;
+    margin-left: 3px;
+    width: 0;
+    height: 0;
+    border-left: 11px solid var(--sage-bright);
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+  }
+  .v-dur {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 2px 6px;
+    background: rgb(11 13 12 / 0.82);
+    color: var(--bone);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .v-info {
+    display: grid;
+    gap: 2px;
+  }
+  .v-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--bone);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    transition: color 220ms;
+  }
+  .v-card:hover .v-title {
+    color: var(--sage-bright);
+  }
+  .v-tag {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--bone-dim);
+    letter-spacing: 0.04em;
+  }
+
+  /* Lightbox modal */
+  .v-modal {
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--obsidian-2);
+    color: var(--bone);
+    width: min(960px, 94vw);
+    max-height: 92vh;
+    overflow: auto;
+  }
+  .v-modal::backdrop {
+    background: rgb(5 7 6 / 0.86);
+    backdrop-filter: blur(8px);
+  }
+  .v-modal-inner {
+    padding: 18px 20px 20px;
+    display: grid;
+    gap: 14px;
+  }
+  .v-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 16px;
+  }
+  .v-modal-title {
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 2px;
+  }
+  .v-close {
+    color: var(--bone);
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    transition: border-color 200ms, color 200ms;
+  }
+  .v-close:hover {
+    border-color: var(--sage);
+    color: var(--sage-bright);
+  }
+  .v-modal-stage {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    max-height: 68vh;
+  }
+  .v-modal-stage video {
+    width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+  }
+  .v-modal-note {
+    font-size: 13.5px;
+    color: var(--bone-dim);
+  }
+
+  @media (max-width: 960px) {
+    .varch-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .varch-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

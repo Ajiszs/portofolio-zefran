@@ -1,0 +1,35 @@
+---
+/** Stand-in for a film still until real material is added. Never shows stock imagery. */
+interface Props {
+  ratio?: string;
+  label?: string;
+  class?: string;
+}
+const { ratio = '2.39 / 1', label = 'Film still — placeholder', class: cls } = Astro.props;
+---
+
+<div class:list={['film-frame ph-block', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={label}>
+  <span class="corner tl" aria-hidden="true"></span>
+  <span class="corner tr" aria-hidden="true"></span>
+  <span class="corner bl" aria-hidden="true"></span>
+  <span class="corner br" aria-hidden="true"></span>
+  <span class="meta">{label}</span>
+</div>
+
+<style>
+  .film-frame {
+    position: relative;
+  }
+  .corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--bone-faint);
+    border-style: solid;
+    border-width: 0;
+  }
+  .tl { top: 12px; left: 12px; border-top-width: 1px; border-left-width: 1px; }
+  .tr { top: 12px; right: 12px; border-top-width: 1px; border-right-width: 1px; }
+  .bl { bottom: 12px; left: 12px; border-bottom-width: 1px; border-left-width: 1px; }
+  .br { bottom: 12px; right: 12px; border-bottom-width: 1px; border-right-width: 1px; }
+</style>

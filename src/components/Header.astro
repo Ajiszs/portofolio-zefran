@@ -1,0 +1,175 @@
+---
+import { site, nav } from '../data/site';
+import T from './T.astro';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="wordmark" aria-label={`${site.name} — home`}>
+      {site.wordmark}<span class="mark-dot" aria-hidden="true"></span>
+    </a>
+
+    <div class="bar-right">
+      <nav aria-label="Main">
+        <ul>
+          {
+            nav.map((item) => {
+              const active = path.startsWith(item.href);
+              return (
+                <li>
+                  <a href={item.href} class="nav-link" aria-current={active ? 'page' : undefined}>
+                    {active && <span class="nav-dot" aria-hidden="true" />}
+                    <T id={item.labelId} en={item.labelEn} />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="id">ID</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  function syncLangButtons() {
+    const cur = document.documentElement.dataset.lang || 'id';
+    document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === cur));
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.setLang === 'en' ? 'en' : 'id';
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+      localStorage.setItem('za_lang', lang);
+      syncLangButtons();
+    });
+  });
+
+  syncLangButtons();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(11 13 12 / 0.88);
+    border-bottom: 1px solid rgb(242 243 239 / 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    view-transition-name: site-header;
+  }
+  .bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .bar-right {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 32px);
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .mark-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--sage);
+    display: inline-block;
+  }
+  ul {
+    display: flex;
+    gap: clamp(14px, 2.4vw, 30px);
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    transition: color 240ms;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    color: var(--bone);
+  }
+  .nav-dot {
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--sage-bright);
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+  }
+  .lang-btn {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--bone-faint);
+    padding: 4px 3px;
+    transition: color 200ms;
+  }
+  .lang-btn:hover {
+    color: var(--bone);
+  }
+  .lang-btn[aria-pressed='true'] {
+    color: var(--sage-bright);
+  }
+  .lang-sep {
+    font-size: 10px;
+    color: rgb(242 243 239 / 0.22);
+  }
+
+  @media (max-width: 520px) {
+    .wordmark {
+      font-size: 12px;
+    }
+    .bar-right {
+      gap: 12px;
+    }
+    ul {
+      gap: 12px;
+    }
+    .nav-link {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+    .lang-switch {
+      padding-left: 10px;
+    }
+  }
+</style>

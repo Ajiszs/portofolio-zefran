@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import T from '../components/T.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Kontak / Contact"
+  description={`Hubungi ${site.name} untuk kolaborasi videografi, editing, fotografi, atau magang.`}
+>
+  <ContactBlock headingLevel="h1" />
+
+  <section class="wrap details" aria-label="Availability">
+    <h2 class="meta label"><T id="Ketersediaan" en="Availability" /></h2>
+    <div class="detail-body">
+      <p class="lede">
+        <T
+          id="Tersedia penuh untuk periode magang Januari–Februari 2027 di area Depok & Jakarta, serta terbuka untuk produksi lepas dan kolaborasi kreatif."
+          en="Available full-time for January–February 2027 internships in Depok & Jakarta, and open to freelance productions and creative collaborations."
+        />
+      </p>
+      <dl class="quick-info">
+        <div>
+          <dt class="meta"><T id="Domisili" en="Location" /></dt>
+          <dd><T id={site.location} en={site.locationEn} /></dd>
+        </div>
+        <div>
+          <dt class="meta"><T id="Kampus" en="University" /></dt>
+          <dd><T id={site.university} en={site.universityEn} /></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .details {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 20px 36px;
+    padding-block: clamp(28px, 4vw, 48px) var(--section);
+    border-top: 1px solid var(--line);
+  }
+  .detail-body {
+    display: grid;
+    gap: 20px;
+  }
+  .detail-body .lede {
+    color: var(--bone-dim);
+  }
+  .quick-info div {
+    display: grid;
+    grid-template-columns: 10em 1fr;
+    gap: 10px;
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .quick-info dd {
+    color: var(--bone);
+    font-size: 14.5px;
+  }
+  @media (max-width: 760px) {
+    .details {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

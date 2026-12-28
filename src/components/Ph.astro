@@ -1,0 +1,18 @@
+---
+/**
+ * Renders a text value. If it is still a [bracketed placeholder] it gets a
+ * dashed lime outline so unfinished content is obvious on the live page.
+ */
+import { isPlaceholder } from '../data/site';
+
+interface Props {
+  value?: string;
+  as?: 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'dt' | 'dd' | 'li';
+  class?: string;
+}
+
+const { value = '', as: Tag = 'span', class: cls } = Astro.props;
+const ph = isPlaceholder(value);
+---
+
+<Tag class:list={[cls, { ph }]} title={ph ? 'Placeholder — edit this value' : undefined}>{value}</Tag>

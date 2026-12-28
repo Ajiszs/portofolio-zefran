@@ -1,0 +1,420 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Gallery from '../../components/Gallery.astro';
+import VideoPlayer from '../../components/VideoPlayer.astro';
+import FilmFrame from '../../components/FilmFrame.astro';
+import Ph from '../../components/Ph.astro';
+import T from '../../components/T.astro';
+import { site } from '../../data/site';
+import {
+  getProjects,
+  isFilm,
+  pad,
+  categoryLabels,
+  frameCount,
+  type Project,
+} from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      number: i + 1,
+      total: projects.length,
+      next: projects[(i + 1) % projects.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  number: number;
+  total: number;
+  next: Project;
+}
+
+const { project, number, total, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const film = isFilm(project);
+const frames = frameCount(project);
+const portraitCover = data.cover ? data.cover.height > data.cover.width : false;
+const closingPortrait = data.closing ? data.closing.src.height > data.closing.src.width : false;
+
+const facts = [
+  { labelId: 'Kategori', labelEn: 'Category', value: data.categories.map((c) => categoryLabels[c]).join(', ') },
+  ...(data.year ? [{ labelId: 'Tahun', labelEn: 'Year', value: String(data.year) }] : []),
+  ...(!film && frames ? [{ labelId: 'Frame', labelEn: 'Frames', value: pad(frames) }] : []),
+  ...(data.location ? [{ labelId: 'Lokasi', labelEn: 'Location', value: data.location }] : []),
+  ...(data.equipment ? [{ labelId: 'Perangkat', labelEn: 'Gear', value: data.equipment }] : []),
+];
+
+const creativeWork = {
+  '@context': 'https://schema.org',
+  '@type': film ? 'VideoObject' : 'ImageGallery',
+  name: data.title,
+  description: data.summary,
+  ...(data.year ? { dateCreated: String(data.year) } : {}),
+  creator: { '@type': 'Person', name: site.name },
+};
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  image={data.cover}
+  imageAlt={data.coverAlt || undefined}
+  type="article"
+  jsonLd={data.placeholder ? [] : [creativeWork]}
+  noindex={data.placeholder}
+>
+  <article class="project">
+    <!-- 1–4 · Cover, title, category & year, introduction -->
+    <header class:list={['wrap p-head grid', portraitCover ? 'is-portrait' : 'is-landscape']}>
+      <div class="p-cover">
+        {
+          data.cover ? (
+            <Photo
+              src={data.cover}
+              alt={data.coverAlt}
+              sizes={portraitCover ? '(max-width: 760px) 100vw, 58vw' : '100vw'}
+              ratio={portraitCover ? undefined : '16 / 9'}
+              eager
+              transitionName={`cover-${project.id}`}
+            />
+          ) : (
+            <FilmFrame label={film ? 'Film still — placeholder' : 'Cover — placeholder'} />
+          )
+        }
+      </div>
+
+      <div class="p-intro">
+        <p class="meta p-count">
+          <span class="num">{pad(number)}</span> / {pad(total)}
+          {data.placeholder && <span class="tag">Placeholder</span>}
+        </p>
+        <h1 class="display p-title"><Ph value={data.title} /></h1>
+        <dl class="p-facts meta">
+          {
+            facts.map((f) => (
+              <div>
+                <dt><T id={f.labelId} en={f.labelEn} /></dt>
+                <dd><Ph value={f.value} /></dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="lede p-summary"><Ph value={data.summary} /></p>
+      </div>
+    </header>
+
+    <!-- Film -->
+    {
+      film && data.video && (
+        <section class="wrap p-film" aria-label="Video">
+          <VideoPlayer
+            provider={data.video.provider}
+            id={data.video.id}
+            ratio={data.video.ratio}
+            title={data.title}
+            poster={data.cover}
+          />
+        </section>
+      )
+    }
+
+    <!-- 5 · Main gallery (film stills for films) -->
+    {
+      data.gallery.length > 0 && (
+        <Gallery
+          items={data.gallery}
+          firstFrame={data.cover ? 2 : 1}
+          total={film ? undefined : frames}
+          label={film ? 'Film stills' : 'Gallery'}
+        />
+      )
+    }
+
+    <!-- 6–7 · Notes, role & credits -->
+    <section class="wrap p-notes grid" aria-label="Project notes">
+      <h2 class="meta notes-label"><T id="Catatan" en="Notes" /></h2>
+      <div class="prose notes-body" data-reveal>
+        <Content />
+      </div>
+      <div class="credits" data-reveal style="--delay:80ms">
+        {
+          data.role && (
+            <div class="credit-group">
+              <h2 class="meta"><T id="Peran" en="Role" /></h2>
+              <p><Ph value={data.role} /></p>
+            </div>
+          )
+        }
+        {
+          data.credits.length > 0 && (
+            <div class="credit-group">
+              <h2 class="meta"><T id="Kredit" en="Credits" /></h2>
+              <dl>
+                {data.credits.map((c) => (
+                  <div>
+                    <dt class="c-role meta"><Ph value={c.role} /></dt>
+                    <dd><Ph value={c.name} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- 8 · Closing image -->
+    {
+      data.closing && (
+        <section class="wrap p-closing grid" aria-label="Closing frame">
+          <figure class:list={['closing', { 'is-portrait': closingPortrait }]} data-reveal>
+            <Photo
+              src={data.closing.src}
+              alt={data.closing.alt}
+              sizes={closingPortrait ? '(max-width: 760px) 100vw, 50vw' : '100vw'}
+            />
+            <figcaption class="meta">
+              <span class="num">{pad(frames)}</span> / {pad(frames)} — End of series
+            </figcaption>
+          </figure>
+        </section>
+      )
+    }
+
+    <!-- 9 · Next project -->
+    <nav class="p-next" aria-label="Next project">
+      <a href={`/work/${next.id}/`} class="wrap next-link grid">
+        <span class="meta next-label"><T id="Karya berikutnya" en="Next project" /> <span class="arrow" aria-hidden="true">→</span></span>
+        <span class="next-title display h-lg"><Ph value={next.data.title} /></span>
+        <span class="next-thumb">
+          {next.data.cover ? (
+            <Photo src={next.data.cover} alt="" sizes="(max-width: 760px) 40vw, 20vw" ratio="4 / 5" />
+          ) : (
+            <FilmFrame ratio="4 / 5" label="Placeholder" />
+          )}
+        </span>
+      </a>
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  /* ---------- Head ---------- */
+  .p-head {
+    padding-top: clamp(16px, 2vw, 28px);
+    row-gap: clamp(32px, 5vw, 72px);
+  }
+  .is-landscape .p-cover {
+    grid-column: 1 / -1;
+  }
+  .is-landscape .p-intro {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: 24px;
+    align-items: end;
+  }
+  .is-landscape .p-count {
+    grid-column: 1 / -1;
+  }
+  .is-landscape .p-title {
+    grid-column: 1 / span 8;
+  }
+  .is-landscape .p-facts {
+    grid-column: 9 / span 4;
+    grid-row: 2 / span 2;
+  }
+  .is-landscape .p-summary {
+    grid-column: 1 / span 7;
+  }
+
+  .is-portrait .p-cover {
+    grid-column: 1 / span 7;
+  }
+  /* Desktop: show the whole portrait frame, no taller than the screen */
+  @media (min-width: 761px) {
+    .is-portrait .p-cover :global(.photo) {
+      height: min(calc(100svh - var(--header-h) - 40px), 1100px);
+      width: auto;
+      max-width: 100%;
+    }
+  }
+  .is-portrait .p-intro {
+    grid-column: 8 / span 5;
+    align-self: end;
+    display: grid;
+    gap: 28px;
+  }
+
+  .p-title {
+    font-size: clamp(40px, 6.4vw, 112px);
+    overflow-wrap: anywhere;
+  }
+  .is-portrait .p-title {
+    font-size: clamp(36px, 4.4vw, 76px);
+  }
+  .p-count {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .tag {
+    margin-left: 10px;
+    padding: 1px 6px;
+    border: 1px dashed var(--bone-faint);
+    font-size: 10px;
+  }
+  .p-facts div {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 12px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .p-facts dd {
+    color: var(--bone);
+  }
+  .p-summary {
+    color: var(--bone-dim);
+    max-width: 40ch;
+  }
+
+  /* ---------- Film ---------- */
+  .p-film {
+    padding-top: clamp(28px, 4vw, 48px);
+  }
+
+  /* ---------- Gallery ---------- */
+  .project :global(.gallery) {
+    padding-top: clamp(32px, 4.5vw, 56px);
+  }
+
+  /* ---------- Notes ---------- */
+  .p-notes {
+    padding-top: var(--section);
+    row-gap: 24px;
+  }
+  .notes-label {
+    grid-column: 1 / span 2;
+  }
+  .notes-body {
+    grid-column: 3 / span 6;
+    font-size: clamp(17px, 1.1vw, 20px);
+    line-height: 1.6;
+  }
+  .credits {
+    grid-column: 10 / span 3;
+    display: grid;
+    gap: 32px;
+    align-content: start;
+  }
+  .credit-group {
+    display: grid;
+    gap: 8px;
+  }
+  .credits dl div {
+    display: grid;
+    gap: 2px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .c-role {
+    font-size: 10.5px;
+  }
+
+  /* ---------- Closing ---------- */
+  .p-closing {
+    padding-top: var(--section);
+  }
+  .closing {
+    grid-column: 1 / -1;
+  }
+  .closing.is-portrait {
+    grid-column: 4 / span 6;
+  }
+  .closing figcaption {
+    padding-top: 10px;
+    font-size: 10.5px;
+  }
+
+  /* ---------- Next ---------- */
+  .p-next {
+    margin-top: var(--section);
+    border-top: 1px solid var(--line);
+  }
+  .next-link {
+    padding-block: clamp(36px, 5vw, 72px);
+    align-items: end;
+  }
+  .next-label {
+    grid-column: 1 / span 3;
+    align-self: start;
+    color: var(--bone);
+  }
+  .next-title {
+    grid-column: 4 / span 6;
+    transition: color 400ms;
+  }
+  .next-thumb {
+    grid-column: 11 / span 2;
+    overflow: hidden;
+  }
+  .next-thumb :global(img) {
+    transition: transform 1400ms var(--ease);
+  }
+  .next-link:hover .next-title {
+    color: var(--sage-bright);
+  }
+  .next-link:hover .next-thumb :global(img) {
+    transform: scale(1.04);
+  }
+
+  @media (max-width: 760px) {
+    .is-landscape .p-intro,
+    .is-portrait .p-intro {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .is-landscape .p-intro > * {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    .is-landscape .p-cover :global(.photo) {
+      aspect-ratio: 4 / 3 !important;
+    }
+    .p-title,
+    .is-portrait .p-title {
+      font-size: clamp(36px, 11vw, 64px);
+    }
+    .next-link {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 30%;
+      gap: 18px 20px;
+    }
+    .next-link .next-label {
+      grid-column: 1 / -1 !important;
+      grid-row: 1;
+    }
+    .next-link .next-title {
+      grid-column: 1 !important;
+      grid-row: 2;
+      font-size: clamp(26px, 7.5vw, 44px);
+      overflow-wrap: anywhere;
+    }
+    .next-link .next-thumb {
+      grid-column: 2 !important;
+      grid-row: 2;
+    }
+  }
+</style>

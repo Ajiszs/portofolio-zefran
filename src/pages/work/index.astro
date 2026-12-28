@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import VideoArchive from '../../components/VideoArchive.astro';
+import T from '../../components/T.astro';
+import { getProjects, pad, type Category } from '../../lib/projects';
+
+const projects = await getProjects();
+const numbers = new Map(projects.map((p, i) => [p.id, i + 1]));
+
+const filters: { key: 'all' | Category; id: string; en: string; count: number }[] = [
+  { key: 'all', id: 'Semua', en: 'All', count: projects.length },
+  { key: 'film', id: 'Video & Film', en: 'Video & Film', count: projects.filter((p) => p.data.categories.includes('film')).length },
+  { key: 'photography', id: 'Fotografi', en: 'Photography', count: projects.filter((p) => p.data.categories.includes('photography')).length },
+  { key: 'personal', id: 'Eksperimen', en: 'Experiments', count: projects.filter((p) => p.data.categories.includes('personal')).length },
+];
+---
+
+<BaseLayout
+  title="Karya / Work"
+  description="Arsip karya Zefran Azis — film pendek, videografi, pencahayaan, dokumentasi, dan fotografi."
+>
+  <section class="wrap work-head">
+    <p class="meta"><T id={`Arsip — ${pad(projects.length)} proyek`} en={`Archive — ${pad(projects.length)} projects`} /></p>
+    <h1 class="display h-xl"><T id="Karya" en="Work" /></h1>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      {
+        filters.map((f) => (
+          <button type="button" class="filter" data-filter={f.key} aria-pressed={f.key === 'all' ? 'true' : 'false'}>
+            <span class="dot" aria-hidden="true" />
+            <T id={f.id} en={f.en} />
+            <span class="count">{pad(f.count)}</span>
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap work-grid" aria-label="Projects">
+    <ProjectGrid projects={projects} numbers={numbers} eagerFirst cols={3} />
+    <p class="empty meta" hidden><T id="Belum ada karya di kategori ini." en="No projects in this category yet." /></p>
+  </section>
+
+  <section class="wrap varch-section" aria-labelledby="all-vid-heading">
+    <div class="sec-bar">
+      <h2 id="all-vid-heading" class="display h-lg">
+        <T id="Semua Video (18)" en="All Videos (18)" />
+      </h2>
+      <p class="meta"><T id="Klik kartu untuk putar langsung" en="Click any card to play" /></p>
+    </div>
+    <VideoArchive />
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter');
+  const cells = document.querySelectorAll<HTMLElement>('.work-grid .cell');
+  const empty = document.querySelector<HTMLElement>('.work-grid .empty');
+
+  function apply(key: string, updateUrl = true) {
+    if (![...buttons].some((b) => b.dataset.filter === key)) key = 'all';
+    let shown = 0;
+    cells.forEach((cell) => {
+      const cats = cell.querySelector<HTMLElement>('.card')?.dataset.categories?.split(' ') ?? [];
+      const visible = key === 'all' || cats.includes(key);
+      cell.hidden = !visible;
+      if (visible) {
+        shown++;
+        cell.classList.add('is-in');
+      }
+    });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    if (empty) empty.hidden = shown > 0;
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (key === 'all') url.searchParams.delete('filter');
+      else url.searchParams.set('filter', key);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter ?? 'all')));
+  const initial = new URLSearchParams(location.search).get('filter');
+  if (initial) apply(initial, false);
+</script>
+
+<style>
+  .work-head {
+    padding-top: clamp(24px, 4vw, 48px);
+    padding-bottom: clamp(20px, 3vw, 32px);
+  }
+  .work-head h1 {
+    margin-top: 8px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 38px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    transition: color 220ms;
+  }
+  .filter:hover,
+  .filter[aria-pressed='true'] {
+    color: var(--bone);
+  }
+  .dot {
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--bone-faint);
+    transition: background-color 220ms, border-color 220ms;
+  }
+  .filter[aria-pressed='true'] .dot {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+  .count {
+    font-size: 9.5px;
+    color: var(--bone-faint);
+  }
+  .filter[aria-pressed='true'] .count {
+    color: var(--sage-bright);
+  }
+  .work-grid {
+    padding-bottom: var(--section);
+  }
+  .varch-section {
+    padding-block: var(--section);
+    border-top: 1px solid var(--line);
+  }
+  .sec-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px 20px;
+    margin-bottom: 20px;
+  }
+  .empty {
+    padding-block: 40px;
+  }
+</style>

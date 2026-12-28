@@ -1,0 +1,47 @@
+---
+/**
+ * A responsive photograph. Encodes WebP at several widths at build time and
+ * lets the browser pick the right one; lazy-loads unless `eager`.
+ * Colour is left exactly as graded — no filters, overlays or tints.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  /** The `sizes` attribute — how wide the image is shown at each breakpoint. */
+  sizes: string;
+  eager?: boolean;
+  /** Force a crop, e.g. "4 / 5". Defaults to the photo's own proportions. */
+  ratio?: string;
+  /** Crop focus for object-position, e.g. "50% 30%". */
+  focus?: string;
+  /** Shared-element name for page transitions. */
+  transitionName?: string;
+  class?: string;
+}
+
+const { src, alt, sizes, eager = false, ratio, focus, transitionName, class: cls } = Astro.props;
+
+const widths = [480, 800, 1200, 1600, 2200].filter((w) => w <= src.width);
+const aspect = ratio ?? `${src.width} / ${src.height}`;
+---
+
+<div
+  class:list={['photo', cls]}
+  style={`aspect-ratio:${aspect};${transitionName ? `view-transition-name:${transitionName};` : ''}`}
+>
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    quality={82}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    style={focus ? `object-position:${focus}` : undefined}
+  />
+</div>
