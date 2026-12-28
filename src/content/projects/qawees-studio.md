@@ -33,12 +33,7 @@ gallery:
     start: 7
   - src: ../../assets/projects/qawees-studio/studio-white.jpg
     alt: Potret high-key studio berlatar putih bersih dengan depth of field dangkal.
-    span: 6
-    start: 1
-  - src: ../../assets/projects/qawees-studio/qawees-bts-softbox.jpg
-    alt: Suasana behind-the-scenes produksi studio Qawees.
-    span: 6
-    start: 7
+    span: 12
 ---
 
 Menangani dokumentasi behind-the-scenes berformat 60fps sekaligus pemotretan katalog studio dan editorial dengan memanfaatkan tekstur ruang glass-block, backdrop warna solid, dan setup softbox Godox.

@@ -5,7 +5,7 @@ export const site = {
   positioning:
     'Mahasiswa Teknik Komputer Universitas Indonesia. Kumpulan karya film pendek, pencahayaan, dokumentasi, dan fotografi.',
   intro: 'Film pendek, pencahayaan, dokumentasi, dan fotografi.',
-  tagline: 'Siap berkarya di 2027.',
+  tagline: 'Ayo bikin sesuatu bareng.',
 
   description:
     'Zefran Azis — videografer, editor film, dan fotografer di Universitas Indonesia, Depok.',

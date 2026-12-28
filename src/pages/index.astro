@@ -8,8 +8,7 @@ import T from '../components/T.astro';
 import { site, experiences } from '../data/site';
 import { getProjects, isFilm, pad } from '../lib/projects';
 
-import heroWide from '../assets/projects/rtc-short-horror/horror-01.jpg';
-import heroTall from '../assets/projects/rtc-short-horror/horror-02.jpg';
+import heroPhoto from '../assets/about/hero-zefran.jpg';
 import showreelPoster from '../assets/projects/showreel-2026/showreel-cover.jpg';
 
 const projects = await getProjects();
@@ -21,8 +20,7 @@ const otherFilms = projects
   .slice(0, 6);
 const photoWork = projects.filter((p) => !isFilm(p)).slice(0, 4);
 
-const wide = await getImage({ src: heroWide, widths: [900, 1400], format: 'webp', quality: 84 });
-const tall = await getImage({ src: heroTall, widths: [600, 960], format: 'webp', quality: 84 });
+const wide = await getImage({ src: heroPhoto, widths: [900, 1400, 1920], format: 'webp', quality: 86 });
 ---
 
 <BaseLayout>
@@ -42,8 +40,8 @@ const tall = await getImage({ src: heroTall, widths: [600, 960], format: 'webp',
         </p>
         <p class="hero-intro">
           <T
-            id="Mahasiswa S1 Teknik Komputer Universitas Indonesia. Kumpulan karya film pendek, pencahayaan, dokumentasi, motion graphics, dan fotografi."
-            en="Computer Engineering undergraduate at Universitas Indonesia. Selected short films, lighting studies, documentation, motion graphics, and photography."
+            id="Mahasiswa S1 Teknik Komputer Universitas Indonesia. Ini arsip karya video, film pendek, editing, dan foto yang udah gua kerjain sejauh ini — silakan lihat-lihat."
+            en="Computer Engineering student at Universitas Indonesia. A personal archive of the videos, short films, edits, and photos I’ve made along the way — feel free to look around."
           />
         </p>
 
@@ -58,24 +56,21 @@ const tall = await getImage({ src: heroTall, widths: [600, 960], format: 'webp',
       </div>
 
       <p class="meta hero-foot">
-        <T id="Depok · Tersedia Magang Jan–Feb 2027" en="Depok, ID · Available Jan–Feb 2027" />
+        <T id="Depok, Indonesia · Terbuka untuk kolaborasi & proyek kreatif" en="Depok, Indonesia · Open for collaborations & creative projects" />
       </p>
     </div>
 
     <a href="#cuplikan" class="hero-media" aria-label="Cuplikan Hasil Edit">
-      <picture>
-        <source media="(max-width: 760px)" srcset={tall.srcSet.attribute} sizes="100vw" type="image/webp" />
-        <img
-          src={wide.src}
-          srcset={wide.srcSet.attribute}
-          sizes="(max-width: 760px) 100vw, 56vw"
-          alt="Frame pencahayaan single softbox Zefran Azis"
-          fetchpriority="high"
-          decoding="async"
-          width={heroWide.width}
-          height={heroWide.height}
-        />
-      </picture>
+      <img
+        src={wide.src}
+        srcset={wide.srcSet.attribute}
+        sizes="(max-width: 760px) 100vw, 56vw"
+        alt="Zefran Azis"
+        fetchpriority="high"
+        decoding="async"
+        width={heroPhoto.width}
+        height={heroPhoto.height}
+      />
     </a>
   </section>
 
@@ -212,12 +207,12 @@ const tall = await getImage({ src: heroTall, widths: [600, 960], format: 'webp',
       <div class="ec-right" data-reveal style="--delay:80ms">
         <p class="meta"><span class="num">06</span> <T id="Kontak" en="Contact" /></p>
         <h2 class="display h-md contact-title">
-          <T id="Siap berkarya" en="Ready to create" /> <span class="accent"><T id="di 2027." en="in 2027." /></span>
+          <T id="Ayo bikin" en="Let’s make" /> <span class="accent"><T id="sesuatu bareng." en="something together." /></span>
         </h2>
         <p class="contact-sub">
           <T
-            id="Tersedia penuh Jan–Feb 2027 di area UI Depok & Jakarta."
-            en="Available full-time Jan–Feb 2027 in UI Depok & Jakarta."
+            id="Terbuka untuk kolaborasi, produksi lepas, atau proyek kreatif di area Depok & Jakarta."
+            en="Open for collaborations, freelance shoots, and creative projects around Depok & Jakarta."
           />
         </p>
         <ul class="channels">
@@ -334,6 +329,7 @@ const tall = await getImage({ src: heroTall, widths: [600, 960], format: 'webp',
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 22%;
     transition: transform 900ms var(--ease);
   }
   .hero-media:hover img {
