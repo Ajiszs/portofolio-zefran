@@ -1,60 +1,93 @@
 /* ==========================================================================
-   ZEFRAN AZIS — V2.2 Compact Minimalist Black & Calm Sage Design System
-   Matte Black (#0B0D0C) / Off-White (#F2F3EF) / Calm Sage (#7FA18B)
-   Typography: Montserrat · Bilingual ID / EN
+   ZEFRAN AZIS — V4 Brutalist Poster × Director's Archive
+   Palette : Matte Charcoal (#0A0B0A) · Paper Off-White (#EAE7DF) · Quiet Moss (#5E7D68)
+   Type    : Bebas Neue (Display) · Archivo (Body) · JetBrains Mono (Slate/Meta)
+   Rules   : Zero boxed cards · Zero SaaS pills · Zero decorative dots
    ========================================================================== */
 
 @font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: 'Bebas Neue';
+  src: url('/fonts/BebasNeue-400.ttf') format('truetype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Montserrat';
-  src: url('/fonts/Montserrat-Italic-VariableFont_wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: italic;
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-600.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Archivo';
+  src: url('/fonts/Archivo-700.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Montserrat Black';
-  src: url('/fonts/Montserrat-Black.ttf') format('truetype');
-  font-weight: 900;
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-400.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-500.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-600.ttf') format('truetype');
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --obsidian: #0b0d0c;
-  --obsidian-2: #121714;
-  --obsidian-3: #171e1a;
-  --cream: #f1efe8;
-  --bone: #f1efe8;
-  --bone-dim: rgb(241 239 232 / 0.66);
-  --bone-faint: rgb(241 239 232 / 0.4);
-  --line: rgb(241 239 232 / 0.11);
-  --line-sage: rgb(127 161 139 / 0.34);
-  --sage: #7fa18b;
-  --sage-bright: #9ac2a8;
-  --sage-soft: rgb(127 161 139 / 0.14);
-  --lime: #7fa18b;
+  --obsidian: #0a0b0a;
+  --obsidian-2: #111311;
+  --obsidian-3: #181b18;
+  --bone: #eae7df;
+  --bone-dim: #9a9890;
+  --bone-faint: #62615b;
+  --line: rgb(234 231 223 / 0.13);
+  --line-strong: rgb(234 231 223 / 0.28);
+  --sage: #5e7d68;
+  --sage-bright: #83a88f;
+  --lime: #5e7d68;
 
-  --font-display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-black: 'Montserrat Black', 'Montserrat', system-ui, sans-serif;
-  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --margin: clamp(18px, 3.8vw, 56px);
-  --gutter: clamp(12px, 1.4vw, 20px);
-  --section: clamp(38px, 4.4vw, 60px);
-  --header-h: 58px;
+  --margin: clamp(18px, 3.6vw, 52px);
+  --gutter: clamp(14px, 1.8vw, 26px);
+  --section: clamp(46px, 5.4vw, 84px);
+  --header-h: 54px;
 
-  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --slow: 620ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --slow: 580ms;
 
   color-scheme: dark;
 }
@@ -78,21 +111,17 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: calc(var(--header-h) + 14px);
 }
 
 body {
   margin: 0;
-  background-color: var(--obsidian);
-  background-image:
-    radial-gradient(ellipse 68% 42% at 82% 8%, rgb(127 161 139 / 0.065) 0%, transparent 62%),
-    radial-gradient(ellipse 52% 36% at 12% 72%, rgb(127 161 139 / 0.04) 0%, transparent 58%);
-  background-attachment: fixed;
+  background: var(--obsidian);
   color: var(--bone);
   font-family: var(--font-body);
-  font-size: clamp(14.5px, 0.2vw + 14px, 16px);
+  font-size: 14.5px;
   font-weight: 400;
-  line-height: 1.58;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -148,8 +177,8 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--sage-bright);
-  outline-offset: 2px;
+  outline: 1px solid var(--sage-bright);
+  outline-offset: 3px;
 }
 
 .visually-hidden {
@@ -169,12 +198,11 @@ button {
   left: var(--margin);
   top: -100px;
   z-index: 100;
-  background: var(--sage);
+  background: var(--bone);
   color: var(--obsidian);
   padding: 8px 14px;
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .skip-link:focus {
@@ -185,7 +213,7 @@ button {
 
 .wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1480px;
   margin-inline: auto;
   padding-inline: var(--margin);
 }
@@ -200,188 +228,56 @@ button {
   padding-block: var(--section);
 }
 
+.rule {
+  border-top: 1px solid var(--line);
+}
+
 /* ---------- Type ---------- */
 
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-
-.display-black {
-  font-family: var(--font-black);
-  font-weight: 900;
+  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.015em;
   text-transform: uppercase;
-  color: var(--cream);
-}
-
-.mark {
-  color: var(--sage);
-  font-weight: 700;
-}
-
-/* Gian-inspired subtle technical micro-spec pill */
-.spec-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border: 1px solid var(--line-sage);
-  background: rgb(11 13 12 / 0.78);
-  backdrop-filter: blur(8px);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--cream);
-  line-height: 1.2;
-}
-
-/* Trung Phan long hairline arrow */
-.long-arrow {
-  display: flex;
-  align-items: center;
-  min-width: 60px;
-}
-.long-arrow .shaft {
-  height: 1px;
-  background: var(--sage-bright);
-  flex: 1;
-}
-.long-arrow .tip {
-  font-size: 16px;
-  line-height: 1;
-  color: var(--sage-bright);
-  margin-left: -4px;
-}
-
-/* Trung Phan warm cream Polaroid frame */
-.polaroid {
-  background: var(--cream);
-  padding: 8px 8px 18px 8px;
-  box-shadow: 0 22px 50px rgb(0 0 0 / 0.65);
-  color: #0b0d0c;
-}
-.polaroid .p-img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: #d8d8d4;
-}
-.polaroid .p-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-}
-.polaroid .p-cap {
-  margin-top: 8px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 6px;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #161b18;
-}
-.polaroid .p-cap span:last-child {
-  color: #4b6555;
-  font-weight: 600;
-}
-
-/* Quennel software stack pills */
-.sw-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.sw-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  background: var(--obsidian-2);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--cream);
-}
-.sw-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--sage);
-  display: inline-block;
-}
-
-/* Quennel cream QR card */
-.qr-card {
-  background: var(--cream);
-  color: #0b0d0c;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-  width: 156px;
-  flex-shrink: 0;
-}
-.qr-card img {
-  width: 120px;
-  height: 120px;
-}
-.qr-title {
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #0b0d0c;
-}
-.qr-sub {
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #466150;
 }
 
 .h-xl {
-  font-size: clamp(34px, 4.6vw, 68px);
+  font-size: clamp(50px, 6.8vw, 108px);
 }
 .h-lg {
-  font-size: clamp(24px, 2.8vw, 40px);
+  font-size: clamp(36px, 4.4vw, 64px);
 }
 .h-md {
-  font-size: clamp(20px, 2vw, 30px);
+  font-size: clamp(28px, 3vw, 44px);
 }
 
 .meta {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 400;
   line-height: 1.45;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--bone-dim);
 }
 
 .num {
   color: var(--sage-bright);
-  font-weight: 700;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.accent {
+  color: var(--sage-bright);
 }
 
 .lede {
   font-size: clamp(15.5px, 0.7vw + 13px, 19px);
   font-weight: 400;
-  line-height: 1.52;
-  letter-spacing: -0.01em;
-  max-width: 44ch;
+  line-height: 1.56;
+  max-width: 48ch;
+  color: var(--bone-dim);
 }
 
 .prose {
@@ -389,7 +285,7 @@ button {
   color: var(--bone-dim);
 }
 .prose p + p {
-  margin-top: 0.9em;
+  margin-top: 0.95em;
 }
 .prose a {
   color: var(--bone);
@@ -398,12 +294,14 @@ button {
   text-underline-offset: 4px;
 }
 
+/* Raw editorial text link with hairline */
 .link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.45em;
-  padding-block: 3px;
+  gap: 0.55em;
+  padding-bottom: 3px;
+  color: var(--bone);
 }
 .link::after {
   content: '';
@@ -412,23 +310,26 @@ button {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: rgb(242 243 239 / 0.28);
-  transition: background-color 240ms;
+  background: var(--line-strong);
+  transition: background-color 220ms;
 }
 .link:hover::after {
   background: var(--sage-bright);
 }
+.link:hover {
+  color: var(--sage-bright);
+}
 
 .arrow {
   display: inline-block;
-  transition: transform 350ms var(--ease);
+  transition: transform 300ms var(--ease);
 }
 a:hover .arrow,
 .link:hover .arrow {
   transform: translateX(3px);
 }
 
-/* ---------- Photos ---------- */
+/* ---------- Raw Borderless Photos ---------- */
 
 .photo {
   position: relative;
@@ -461,10 +362,10 @@ a:hover .arrow,
     navigation: auto;
   }
   ::view-transition-old(root) {
-    animation: 220ms var(--ease) both vt-out;
+    animation: 180ms ease both vt-out;
   }
   ::view-transition-new(root) {
-    animation: 320ms var(--ease) 50ms both vt-in;
+    animation: 260ms var(--ease) 40ms both vt-in;
   }
 }
 
@@ -494,7 +395,7 @@ a:hover .arrow,
 
 @media (max-width: 760px) {
   :root {
-    --header-h: 54px;
+    --header-h: 50px;
   }
   .grid {
     grid-template-columns: minmax(0, 1fr);

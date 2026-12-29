@@ -8,7 +8,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="wordmark" aria-label={`${site.name} — home`}>
-      {site.wordmark}<span class="mark-dot" aria-hidden="true"></span>
+      {site.wordmark}
     </a>
 
     <div class="bar-right">
@@ -20,7 +20,6 @@ const path = Astro.url.pathname;
               return (
                 <li>
                   <a href={item.href} class="nav-link" aria-current={active ? 'page' : undefined}>
-                    {active && <span class="nav-dot" aria-hidden="true" />}
                     <T id={item.labelId} en={item.labelEn} />
                   </a>
                 </li>
@@ -65,10 +64,10 @@ const path = Astro.url.pathname;
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(11 13 12 / 0.88);
-    border-bottom: 1px solid rgb(242 243 239 / 0.07);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: rgb(10 11 10 / 0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     view-transition-name: site-header;
   }
   .bar {
@@ -84,49 +83,33 @@ const path = Astro.url.pathname;
     gap: clamp(16px, 2.5vw, 32px);
   }
   .wordmark {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 13.5px;
-    letter-spacing: 0.1em;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--bone);
     white-space: nowrap;
-  }
-  .mark-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--sage);
-    display: inline-block;
   }
   ul {
     display: flex;
-    gap: clamp(14px, 2.4vw, 30px);
+    gap: clamp(14px, 2.4vw, 28px);
   }
   .nav-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
+    font-family: var(--font-mono);
     font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-dim);
-    transition: color 240ms;
+    padding-block: 6px;
+    border-bottom: 1px solid transparent;
+    transition: color 200ms, border-color 200ms;
   }
   .nav-link:hover,
   .nav-link[aria-current='page'] {
     color: var(--bone);
   }
-  .nav-dot {
-    position: absolute;
-    left: -10px;
-    top: 50%;
-    width: 4px;
-    height: 4px;
-    margin-top: -2px;
-    background: var(--sage-bright);
+  .nav-link[aria-current='page'] {
+    border-bottom-color: var(--sage-bright);
   }
   .lang-switch {
     display: inline-flex;
@@ -134,29 +117,31 @@ const path = Astro.url.pathname;
     gap: 5px;
     padding-left: 14px;
     border-left: 1px solid var(--line);
+    font-family: var(--font-mono);
   }
   .lang-btn {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-size: 11px;
+    letter-spacing: 0.06em;
     color: var(--bone-faint);
-    padding: 4px 3px;
-    transition: color 200ms;
+    padding: 3px 2px;
+    transition: color 180ms;
   }
   .lang-btn:hover {
     color: var(--bone);
   }
   .lang-btn[aria-pressed='true'] {
     color: var(--sage-bright);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .lang-sep {
     font-size: 10px;
-    color: rgb(242 243 239 / 0.22);
+    color: var(--bone-faint);
   }
 
   @media (max-width: 520px) {
     .wordmark {
-      font-size: 12px;
+      font-size: 19px;
     }
     .bar-right {
       gap: 12px;
@@ -166,7 +151,6 @@ const path = Astro.url.pathname;
     }
     .nav-link {
       font-size: 10px;
-      letter-spacing: 0.1em;
     }
     .lang-switch {
       padding-left: 10px;
