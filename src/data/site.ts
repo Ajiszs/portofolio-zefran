@@ -10,7 +10,7 @@ export const site = {
   description:
     'Zefran Azis — videografer, editor film, dan fotografer di Universitas Indonesia, Depok.',
 
-  url: 'https://zefranazis.com',
+  url: 'https://portofolio-zefran.vercel.app',
 
   email: 'm.zefran22@gmail.com',
   whatsapp: {

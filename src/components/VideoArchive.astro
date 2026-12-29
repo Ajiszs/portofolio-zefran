@@ -115,18 +115,25 @@ const counts = {
       if (dialog.open) dialog.close();
     }
 
+    function openFromDataset(el: HTMLElement) {
+      if (!dialog || !video) return;
+      const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
+      if (titleEl) titleEl.textContent = lang === 'en' ? (el.dataset.titleEn || '') : (el.dataset.titleId || '');
+      if (noteEl) noteEl.textContent = lang === 'en' ? (el.dataset.noteEn || '') : (el.dataset.noteId || '');
+      if (metaEl) metaEl.textContent = el.dataset.meta || '';
+      video.poster = el.dataset.poster || '';
+      video.src = el.dataset.src || '';
+      dialog.showModal();
+      video.play().catch(() => {});
+    }
+
     cards.forEach((card) => {
-      card.addEventListener('click', () => {
-        if (!dialog || !video) return;
-        const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
-        if (titleEl) titleEl.textContent = lang === 'en' ? (card.dataset.titleEn || '') : (card.dataset.titleId || '');
-        if (noteEl) noteEl.textContent = lang === 'en' ? (card.dataset.noteEn || '') : (card.dataset.noteId || '');
-        if (metaEl) metaEl.textContent = card.dataset.meta || '';
-        video.poster = card.dataset.poster || '';
-        video.src = card.dataset.src || '';
-        dialog.showModal();
-        video.play().catch(() => {});
-      });
+      card.addEventListener('click', () => openFromDataset(card));
+    });
+
+    // Also wire any external triggers (e.g. 5-column Vertical Reels 9:16 strip)
+    document.querySelectorAll<HTMLElement>('[data-open-video]').forEach((btn) => {
+      btn.addEventListener('click', () => openFromDataset(btn));
     });
 
     closeBtn?.addEventListener('click', closeModal);

@@ -15,35 +15,50 @@ const Heading = headingLevel;
   <div class="contact-grid">
     <div class="contact-left" data-reveal>
       <p class="meta label">
-        {number && <span class="num">{number}</span>} <T id="Kontak" en="Contact" />
+        {number && <span class="num">{number}</span>}
+        <span class="mark">*</span>
+        <T id="Kontak & Arsip Online" en="Contact & Online Archive" />
       </p>
-      <Heading id="contact-heading" class="display h-lg headline">
-        <T id="Ayo bikin" en="Let’s make" /> <span class="accent"><T id="sesuatu bareng." en="something together." /></span>
+      <Heading id="contact-heading" class="display-black headline">
+        <T id="LET'S WORK" en="LET'S WORK" /><br /><span class="accent"><T id="TOGETHER." en="TOGETHER." /></span>
       </Heading>
+      <div class="long-arrow contact-arrow" aria-hidden="true">
+        <span class="shaft"></span><span class="tip">→</span>
+      </div>
       <p class="invite">
         <T
           id="Terbuka untuk kolaborasi, proyek videografi, editing film pendek, fotografi, maupun dokumentasi di area Depok & Jakarta."
           en="Open for collaborations, videography, short film editing, photography, and event coverage around Depok & Jakarta."
         />
       </p>
+
+      <ul class="channels">
+        <li>
+          <span class="meta">Email</span>
+          <a class="channel" href={`mailto:${site.email}`}>
+            <span>{site.email}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <span class="meta">WhatsApp</span>
+          <a class="channel" href={site.whatsapp.url} target="_blank" rel="me noopener">
+            <span>{site.whatsapp.handle}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
     </div>
 
-    <ul class="channels" data-reveal style="--delay:80ms">
-      <li>
-        <span class="meta">Email</span>
-        <a class="channel" href={`mailto:${site.email}`}>
-          <span>{site.email}</span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </li>
-      <li>
-        <span class="meta">WhatsApp</span>
-        <a class="channel" href={site.whatsapp.url} target="_blank" rel="me noopener">
-          <span>{site.whatsapp.handle}</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </li>
-    </ul>
+    <div class="contact-right" data-reveal style="--delay:80ms">
+      <div class="qr-card">
+        <img src="/qr-web.svg" alt="QR Code portofolio-zefran.vercel.app" width="120" height="120" />
+        <div>
+          <div class="qr-title">Scan for More.</div>
+          <div class="qr-sub"><T id="Web & 18 Video" en="Live Web & 18 Videos" /></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -53,44 +68,56 @@ const Heading = headingLevel;
   }
   .contact-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 48px;
-    align-items: end;
+    grid-template-columns: 1fr auto;
+    gap: 28px 56px;
+    align-items: center;
   }
   .contact-left {
     display: grid;
     gap: 12px;
+    max-width: 680px;
   }
   .label {
     display: inline-flex;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
+  }
+  .headline {
+    font-size: clamp(32px, 4.4vw, 58px);
+    line-height: 0.94;
   }
   .headline .accent {
     color: var(--sage);
   }
+  .contact-arrow {
+    max-width: 340px;
+    margin-block: 2px;
+  }
   .invite {
     color: var(--bone-dim);
-    max-width: 44ch;
+    max-width: 50ch;
     font-size: 14.5px;
   }
   .channels {
     display: grid;
-    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 28px;
+    margin-top: 8px;
   }
   .channels li {
     display: grid;
     gap: 4px;
     border-top: 1px solid var(--line);
-    padding-top: 12px;
+    padding-top: 10px;
   }
   .channel {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: 10px;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(18px, 1.8vw, 26px);
+    font-size: clamp(16px, 1.4vw, 20px);
     letter-spacing: -0.02em;
     transition: color 240ms;
     overflow-wrap: anywhere;
@@ -98,9 +125,19 @@ const Heading = headingLevel;
   .channel:hover {
     color: var(--sage-bright);
   }
-  @media (max-width: 760px) {
+  .contact-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+  @media (max-width: 820px) {
     .contact-grid {
       grid-template-columns: 1fr;
+    }
+    .channels {
+      grid-template-columns: 1fr;
+    }
+    .contact-right {
+      justify-content: flex-start;
     }
   }
 </style>

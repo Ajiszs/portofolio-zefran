@@ -1,15 +1,20 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Photo from '../components/Photo.astro';
 import T from '../components/T.astro';
 import { site, experiences } from '../data/site';
 import portrait from '../assets/about/portrait.jpg';
+
+const portraitOpt = await getImage({ src: portrait, widths: [480, 760], format: 'webp', quality: 88 });
+const pad2 = (n: number) => String(n).padStart(2, '0');
 ---
 
 <BaseLayout title="Profil / About" description={`Profil ${site.name} — videografer, editor, dan fotografer di Universitas Indonesia.`}>
   <section class="wrap about-head">
     <div class="head-text">
-      <p class="meta kicker"><span class="num">01</span> <T id="Profil" en="About" /></p>
+      <p class="meta kicker">
+        <span class="mark">*</span> <span class="num">(00)</span> <T id="Profil" en="About Me" />
+      </p>
       <h1 class="display h-xl name">
         <T id="Halo, saya" en="Hi, I’m" /> <span class="accent">Zefran.</span>
       </h1>
@@ -19,20 +24,52 @@ import portrait from '../assets/about/portrait.jpg';
           en="Computer Engineering student at Universitas Indonesia (Class of 2025) based in Depok. Outside class, I’ve been shooting, experimenting with lighting, and editing since 2020 — from campus short films and student media to local brands and event coverage."
         />
       </p>
+
+      <div class="sw-pills about-sw">
+        <span class="sw-pill"><span class="sw-dot"></span>DaVinci Resolve</span>
+        <span class="sw-pill"><span class="sw-dot"></span>After Effects</span>
+        <span class="sw-pill"><span class="sw-dot"></span>Premiere Pro</span>
+        <span class="sw-pill"><span class="sw-dot"></span>Lightroom</span>
+      </div>
+
+      <div class="about-spec">
+        <span class="spec-pill">
+          <span class="mark">*</span>
+          <T id="GEAR · SONY α6400 · LENSA KIT · 35MM MEIKE" en="GEAR · SONY α6400 · KIT LENS · 35MM MEIKE" />
+        </span>
+      </div>
     </div>
-    <div class="portrait">
-      <Photo src={portrait} alt="Zefran Azis" sizes="(max-width: 760px) 100vw, 32vw" ratio="4 / 5" eager />
+
+    <div class="portrait-wrap">
+      <div class="polaroid about-polaroid">
+        <div class="p-img">
+          <img
+            src={portraitOpt.src}
+            srcset={portraitOpt.srcSet.attribute}
+            sizes="(max-width: 820px) 280px, 320px"
+            alt="Zefran Azis"
+            width={portrait.width}
+            height={portrait.height}
+            decoding="async"
+          />
+        </div>
+        <div class="p-cap">
+          <span>Zefran Azis</span>
+          <span>FTUI '25</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="wrap about-section" aria-labelledby="exp-heading">
     <h2 id="exp-heading" class="meta col-title">
-      <span class="num">02</span> <T id="Pengalaman Kreatif" en="Creative Experience" />
+      <span class="mark">*</span> <T id="Pengalaman Kreatif" en="Creative Experience" />
     </h2>
     <ul class="exp-table">
       {
-        experiences.map((item) => (
+        experiences.map((item, idx) => (
           <li>
+            <span class="exp-idx">({pad2(idx + 1)})</span>
             <span class="role"><T id={item.roleId} en={item.roleEn} /></span>
             <span class="org"><T id={item.orgId} en={item.orgEn} /></span>
           </li>
@@ -43,7 +80,7 @@ import portrait from '../assets/about/portrait.jpg';
 
   <section class="wrap about-section" aria-labelledby="tools-heading">
     <h2 id="tools-heading" class="meta col-title">
-      <span class="num">03</span> <T id="Perangkat & Info" en="Gear & Info" />
+      <span class="mark">*</span> <T id="Perangkat & Info" en="Gear & Info" />
     </h2>
     <dl class="facts">
       <div>
@@ -79,7 +116,7 @@ import portrait from '../assets/about/portrait.jpg';
     display: grid;
     grid-template-columns: 1.4fr 0.72fr;
     gap: 28px 48px;
-    padding-block: clamp(28px, 4vw, 56px);
+    padding-block: clamp(28px, 4vw, 52px);
     align-items: center;
   }
   .head-text {
@@ -88,27 +125,47 @@ import portrait from '../assets/about/portrait.jpg';
   }
   .kicker {
     display: inline-flex;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
   }
   .name .accent {
     color: var(--sage);
   }
   .intro {
     color: var(--bone-dim);
-    max-width: 50ch;
+    max-width: 52ch;
+  }
+  .about-sw {
+    margin-top: 6px;
+  }
+  .about-spec {
+    margin-top: 2px;
+  }
+  .portrait-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .about-polaroid {
+    width: min(300px, 100%);
+    transform: rotate(-1.8deg);
+    transition: transform 500ms var(--ease);
+  }
+  .about-polaroid:hover {
+    transform: rotate(0deg);
   }
 
   .about-section {
     display: grid;
     grid-template-columns: 240px 1fr;
     gap: 18px 36px;
-    padding-block: clamp(28px, 4vw, 48px);
+    padding-block: clamp(28px, 4vw, 44px);
     border-top: 1px solid var(--line);
     align-items: start;
   }
   .col-title {
     display: inline-flex;
-    gap: 10px;
+    align-items: center;
+    gap: 8px;
   }
 
   .exp-table {
@@ -116,20 +173,26 @@ import portrait from '../assets/about/portrait.jpg';
   }
   .exp-table li {
     display: grid;
-    grid-template-columns: minmax(180px, 34%) 1fr;
-    gap: 6px 20px;
+    grid-template-columns: 44px minmax(180px, 32%) 1fr;
+    gap: 6px 18px;
     padding-block: 12px;
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
+  .exp-idx {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sage-bright);
+    font-variant-numeric: tabular-nums;
+  }
   .exp-table .role {
     font-weight: 600;
     color: var(--bone);
-    font-size: 14.5px;
+    font-size: 14px;
   }
   .exp-table .org {
     color: var(--bone-dim);
-    font-size: 14px;
+    font-size: 13.5px;
   }
 
   .facts div {
@@ -153,8 +216,11 @@ import portrait from '../assets/about/portrait.jpg';
     .about-section {
       grid-template-columns: 1fr;
     }
-    .portrait {
-      max-width: 280px;
+    .portrait-wrap {
+      justify-content: flex-start;
+    }
+    .about-polaroid {
+      max-width: 260px;
     }
     .exp-table li,
     .facts div {

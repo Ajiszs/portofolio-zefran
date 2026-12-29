@@ -30,24 +30,27 @@
 
 :root {
   --obsidian: #0b0d0c;
-  --obsidian-2: #111613;
-  --obsidian-3: #18201b;
-  --bone: #f2f3ef;
-  --bone-dim: rgb(242 243 239 / 0.64);
-  --bone-faint: rgb(242 243 239 / 0.38);
-  --line: rgb(242 243 239 / 0.11);
+  --obsidian-2: #121714;
+  --obsidian-3: #171e1a;
+  --cream: #f1efe8;
+  --bone: #f1efe8;
+  --bone-dim: rgb(241 239 232 / 0.66);
+  --bone-faint: rgb(241 239 232 / 0.4);
+  --line: rgb(241 239 232 / 0.11);
+  --line-sage: rgb(127 161 139 / 0.34);
   --sage: #7fa18b;
   --sage-bright: #9ac2a8;
   --sage-soft: rgb(127 161 139 / 0.14);
   --lime: #7fa18b;
 
   --font-display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-black: 'Montserrat Black', 'Montserrat', system-ui, sans-serif;
   --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --margin: clamp(18px, 3.8vw, 56px);
   --gutter: clamp(12px, 1.4vw, 20px);
-  --section: clamp(40px, 4.8vw, 68px);
+  --section: clamp(38px, 4.4vw, 60px);
   --header-h: 58px;
 
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -80,7 +83,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--obsidian);
+  background-color: var(--obsidian);
+  background-image:
+    radial-gradient(ellipse 68% 42% at 82% 8%, rgb(127 161 139 / 0.065) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 36% at 12% 72%, rgb(127 161 139 / 0.04) 0%, transparent 58%);
+  background-attachment: fixed;
   color: var(--bone);
   font-family: var(--font-body);
   font-size: clamp(14.5px, 0.2vw + 14px, 16px);
@@ -200,6 +207,147 @@ button {
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.03em;
+}
+
+.display-black {
+  font-family: var(--font-black);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.mark {
+  color: var(--sage);
+  font-weight: 700;
+}
+
+/* Gian-inspired subtle technical micro-spec pill */
+.spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--line-sage);
+  background: rgb(11 13 12 / 0.78);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+/* Trung Phan long hairline arrow */
+.long-arrow {
+  display: flex;
+  align-items: center;
+  min-width: 60px;
+}
+.long-arrow .shaft {
+  height: 1px;
+  background: var(--sage-bright);
+  flex: 1;
+}
+.long-arrow .tip {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--sage-bright);
+  margin-left: -4px;
+}
+
+/* Trung Phan warm cream Polaroid frame */
+.polaroid {
+  background: var(--cream);
+  padding: 8px 8px 18px 8px;
+  box-shadow: 0 22px 50px rgb(0 0 0 / 0.65);
+  color: #0b0d0c;
+}
+.polaroid .p-img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d8d8d4;
+}
+.polaroid .p-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.polaroid .p-cap {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #161b18;
+}
+.polaroid .p-cap span:last-child {
+  color: #4b6555;
+  font-weight: 600;
+}
+
+/* Quennel software stack pills */
+.sw-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  background: var(--obsidian-2);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+}
+.sw-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--sage);
+  display: inline-block;
+}
+
+/* Quennel cream QR card */
+.qr-card {
+  background: var(--cream);
+  color: #0b0d0c;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  width: 156px;
+  flex-shrink: 0;
+}
+.qr-card img {
+  width: 120px;
+  height: 120px;
+}
+.qr-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #0b0d0c;
+}
+.qr-sub {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #466150;
 }
 
 .h-xl {
