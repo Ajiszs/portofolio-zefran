@@ -1,5 +1,5 @@
 ---
-title: Qawees — Studio & BTS
+title: Qawees - Studio & BTS
 categories: [film, photography]
 year: 2026
 order: 4

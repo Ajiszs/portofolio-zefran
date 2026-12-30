@@ -4,7 +4,7 @@ categories: [photography]
 year: 2023
 order: 11
 featured: false
-summary: Dua motor sport biru dan merah gelap di depan dinding grafiti — bermain kontras warna objek dan latar mural.
+summary: Dua motor sport biru dan merah gelap di depan dinding grafiti - bermain kontras warna objek dan latar mural.
 equipment: Sony α6400
 role: Fotografer
 credits:

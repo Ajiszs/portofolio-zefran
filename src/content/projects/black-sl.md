@@ -4,7 +4,7 @@ categories: [photography]
 year: 2022
 order: 8
 featured: true
-summary: Mercedes-Benz SL roadster hitam di jalanan rindang di bawah langit mendung — detail bodi, velg, dan kabin.
+summary: Mercedes-Benz SL roadster hitam di jalanan rindang di bawah langit mendung - detail bodi, velg, dan kabin.
 equipment: Sony α6400
 role: Fotografer
 credits:
@@ -28,7 +28,7 @@ gallery:
     span: 6
     start: 7
   - src: ../../assets/projects/black-sl/black-sl-05.jpg
-    alt: The cabin seen from the driver's door — steering wheel, dashboard and air vents in shadow.
+    alt: The cabin seen from the driver's door - steering wheel, dashboard and air vents in shadow.
     span: 8
     start: 5
 

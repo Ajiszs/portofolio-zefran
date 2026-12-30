@@ -12,7 +12,7 @@ credits:
   - role: Editor, Motion & VFX
     name: Zefran Azis
   - role: Organisasi
-    name: Kantek Atas Production (KANPROD) — Dept. Teknik Elektro FTUI
+    name: Kantek Atas Production (KANPROD) - Dept. Teknik Elektro FTUI
 
 cover: ../../assets/projects/motion-vfx-experiments/kanprod-01.jpg
 coverAlt: Animasi logo Kantek Atas Production bertekstur kertas analog 4K.
@@ -36,4 +36,4 @@ gallery:
     span: 12
 ---
 
-Ruang eksplorasi untuk mencoba hal teknis baru — animasi logo 4K bertekstur analog untuk KANPROD (Teknik Cup Dept. Teknik Elektro), pengujian locked-off softbox untuk masking VFX di After Effects, lighting produk, hingga color grading footage underwater.
+Ruang eksplorasi untuk mencoba hal teknis baru - animasi logo 4K bertekstur analog untuk KANPROD (Teknik Cup Dept. Teknik Elektro), pengujian locked-off softbox untuk masking VFX di After Effects, lighting produk, hingga color grading footage underwater.

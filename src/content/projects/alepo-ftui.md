@@ -1,5 +1,5 @@
 ---
-title: EXERCISE FTUI — Visual Reel
+title: EXERCISE FTUI - Visual Reel
 categories: [film]
 year: 2026
 order: 5

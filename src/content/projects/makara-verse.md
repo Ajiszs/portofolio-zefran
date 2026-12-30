@@ -1,10 +1,10 @@
 ---
-title: Makara Verse — RTC UI
+title: Makara Verse - RTC UI
 categories: [film]
 year: 2026
 order: 7
 featured: true
-summary: Produksi talkshow multi-kamera untuk Radio Telekomunikasi Cipta (RTC UI) — penataan cahaya ruangan hangat, switching multi-angle, dan subtitling.
+summary: Produksi talkshow multi-kamera untuk Radio Telekomunikasi Cipta (RTC UI) - penataan cahaya ruangan hangat, switching multi-angle, dan subtitling.
 location: Universitas Indonesia, Depok
 equipment: Multi-Cam 1080p · DaVinci Resolve Studio
 role: Staf Creative Production · Kamera · Editor
@@ -22,4 +22,4 @@ gallery:
     start: 2
 ---
 
-Diproduksi sebagai bagian dari Creative Production RTC UI — mencakup sinkronisasi multi-kamera, pencahayaan ruangan hangat, color matching antar kamera, dan subtitling.
+Diproduksi sebagai bagian dari Creative Production RTC UI - mencakup sinkronisasi multi-kamera, pencahayaan ruangan hangat, color matching antar kamera, dan subtitling.

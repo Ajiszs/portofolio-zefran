@@ -1,5 +1,5 @@
 ---
-title: Lemhannas RI — PPNK 75
+title: Lemhannas RI - PPNK 75
 categories: [film]
 year: 2026
 order: 6

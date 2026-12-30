@@ -4,7 +4,7 @@ categories: [photography]
 year: 2022
 order: 9
 featured: true
-summary: Motor sport ungu dengan velg merah setelah hujan — kontras warna kuat di atas aspal basah dan beton abu-abu.
+summary: Motor sport ungu dengan velg merah setelah hujan - kontras warna kuat di atas aspal basah dan beton abu-abu.
 equipment: Sony α6400
 role: Fotografer
 credits:

@@ -42,4 +42,4 @@ gallery:
     span: 12
 ---
 
-Menangani seluruh alur offline editing dari tiga hari syuting — manajemen proxy, sinkronisasi audio multi-track, pengaturan ritme dialog dan J/L cut, hingga picture lock di DaVinci Resolve Studio.
+Menangani seluruh alur offline editing dari tiga hari syuting - manajemen proxy, sinkronisasi audio multi-track, pengaturan ritme dialog dan J/L cut, hingga picture lock di DaVinci Resolve Studio.

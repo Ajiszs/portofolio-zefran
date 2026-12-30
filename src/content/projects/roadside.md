@@ -4,7 +4,7 @@ categories: [photography]
 year: 2022
 order: 10
 featured: false
-summary: Sesi foto pagi dua motor di pinggir pagar jalan — fokus pada siluet, detail knalpot, dan cahaya pagi.
+summary: Sesi foto pagi dua motor di pinggir pagar jalan - fokus pada siluet, detail knalpot, dan cahaya pagi.
 equipment: Sony α6400
 role: Fotografer
 credits:

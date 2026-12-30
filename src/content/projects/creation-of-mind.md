@@ -10,7 +10,7 @@ equipment: DaVinci Resolve Studio · 4K 4:3 (2880×2160) · 24fps
 role: Editor Film Pendek
 credits:
   - role: Produksi
-    name: Kantek Atas Production (KANPROD) — Dept. Teknik Elektro FTUI
+    name: Kantek Atas Production (KANPROD) - Dept. Teknik Elektro FTUI
   - role: Editor
     name: Zefran Azis
   - role: Director of Photography
@@ -51,4 +51,4 @@ gallery:
     start: 4
 ---
 
-Menangani penyuntingan penuh film pendek berdurasi 16 menit untuk lomba Teknik Cup mewakili Departemen Teknik Elektro FTUI — membangun tensi psikologis, ritme potongan antar ruang hangat dan dingin, serta menjaga alur visual dalam rasio 4:3 (4K).
+Menangani penyuntingan penuh film pendek berdurasi 16 menit untuk lomba Teknik Cup mewakili Departemen Teknik Elektro FTUI - membangun tensi psikologis, ritme potongan antar ruang hangat dan dingin, serta menjaga alur visual dalam rasio 4:3 (4K).
