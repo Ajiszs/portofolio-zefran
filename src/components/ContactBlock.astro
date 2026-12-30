@@ -7,19 +7,16 @@ interface Props {
   number?: string;
 }
 
-const { headingLevel = 'h2', number } = Astro.props;
+const { headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
 ---
 
 <section class="contact wrap" aria-labelledby="contact-heading">
   <div class="contact-grid">
     <div class="contact-left" data-reveal>
-      <p class="meta">
-        {number && <span class="num">{number} / </span>}
-        <T id="KONTAK" en="CONTACT" />
-      </p>
       <Heading id="contact-heading" class="display h-xl headline">
-        LET’S WORK <span class="accent">TOGETHER.</span>
+        <T id="Ayo bikin sesuatu" en="Let’s make something" /><br />
+        <span class="accent"><T id="bareng." en="together." /></span>
       </Heading>
       <p class="invite">
         <T
@@ -30,14 +27,14 @@ const Heading = headingLevel;
 
       <ul class="channels">
         <li>
-          <span class="meta">EMAIL</span>
+          <span class="meta">Email</span>
           <a class="channel" href={`mailto:${site.email}`}>
             <span>{site.email}</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
-          <span class="meta">WHATSAPP</span>
+          <span class="meta">WhatsApp</span>
           <a class="channel" href={site.whatsapp.url} target="_blank" rel="me noopener">
             <span>{site.whatsapp.handle}</span>
             <span class="arrow" aria-hidden="true">↗</span>
@@ -48,9 +45,9 @@ const Heading = headingLevel;
 
     <div class="contact-qr" data-reveal style="--delay:80ms">
       <div class="qr-box">
-        <img src="/qr-web.svg" alt="QR Code portofolio-zefran.vercel.app" width="124" height="124" />
+        <img src="/qr-web.svg" alt="QR Code portofolio-zefran.vercel.app" width="112" height="112" />
       </div>
-      <p class="meta qr-cap">SCAN / LIVE ARCHIVE</p>
+      <p class="meta qr-cap"><T id="Scan untuk arsip web" en="Scan for live archive" /></p>
     </div>
   </div>
 </section>
@@ -62,18 +59,18 @@ const Heading = headingLevel;
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 32px 56px;
+    gap: 36px 64px;
     align-items: end;
   }
   .contact-left {
     display: grid;
-    gap: 16px;
-    max-width: 740px;
+    gap: 18px;
+    max-width: 720px;
   }
   .invite {
-    color: var(--bone-dim);
-    max-width: 52ch;
-    font-size: 14.5px;
+    color: var(--ink-dim);
+    max-width: 50ch;
+    font-size: 15px;
   }
   .channels {
     display: grid;
@@ -92,13 +89,14 @@ const Heading = headingLevel;
     justify-content: space-between;
     align-items: baseline;
     gap: 10px;
-    font-size: 17px;
-    font-weight: 600;
+    font-size: 16.5px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
     transition: color 200ms;
     overflow-wrap: anywhere;
   }
   .channel:hover {
-    color: var(--sage-bright);
+    color: var(--forest);
   }
   .contact-qr {
     display: grid;
@@ -106,12 +104,13 @@ const Heading = headingLevel;
     justify-items: center;
   }
   .qr-box {
-    background: var(--bone);
+    background: #fff;
     padding: 10px;
+    border: 1px solid var(--line);
   }
   .qr-cap {
-    font-size: 10px;
-    color: var(--bone-faint);
+    font-size: 11.5px;
+    color: var(--ink-faint);
   }
   @media (max-width: 820px) {
     .contact-grid,

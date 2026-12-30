@@ -45,9 +45,9 @@ const filters: { key: 'all' | Category; id: string; en: string; count: number }[
   <section class="wrap varch-section" aria-labelledby="all-vid-heading">
     <div class="sec-bar">
       <h2 id="all-vid-heading" class="display h-lg">
-        <T id="Semua Video (18)" en="All Videos (18)" />
+        <T id="Semua video (19)" en="All videos (19)" />
       </h2>
-      <p class="meta"><T id="Klik kartu untuk putar langsung" en="Click any card to play" /></p>
+      <p class="meta"><T id="Klik baris untuk putar" en="Click any row to play" /></p>
     </div>
     <VideoArchive />
   </section>
@@ -104,24 +104,22 @@ const filters: { key: 'all' | Category; id: string; en: string; count: number }[
   .filter {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 38px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    gap: 6px;
+    min-height: 36px;
+    font-size: 13.5px;
+    font-weight: 400;
     color: var(--bone-dim);
-    transition: color 220ms;
+    transition: color 200ms;
   }
   .filter:hover,
   .filter[aria-pressed='true'] {
-    color: var(--bone);
+    color: var(--forest);
+  }
+  .filter[aria-pressed='true'] {
+    font-weight: 500;
   }
   .dot {
-    width: 5px;
-    height: 5px;
-    border: 1px solid var(--bone-faint);
-    transition: background-color 220ms, border-color 220ms;
+    display: none;
   }
   .filter[aria-pressed='true'] .dot {
     background: var(--sage);
