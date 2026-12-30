@@ -8,7 +8,7 @@ export const site = {
   tagline: 'Ayo bikin sesuatu bareng.',
 
   description:
-    'Zefran Azis — videografer, editor film, dan fotografer di Universitas Indonesia, Depok.',
+    'Zefran Azis - videografer, editor film, dan fotografer di Universitas Indonesia, Depok.',
 
   url: 'https://portofolio-zefran.vercel.app',
 
@@ -23,8 +23,8 @@ export const site = {
   },
   location: 'Depok, Jawa Barat',
   locationEn: 'Depok, West Java',
-  university: 'S1 Teknik Komputer — Universitas Indonesia',
-  universityEn: 'B.Eng. Computer Engineering — Universitas Indonesia',
+  university: 'S1 Teknik Komputer - Universitas Indonesia',
+  universityEn: 'B.Eng. Computer Engineering - Universitas Indonesia',
 
   since: 2020,
 } as const;
@@ -39,20 +39,20 @@ export const experiences = [
   {
     roleId: 'Editor Film Pendek',
     roleEn: 'Short Film Editor',
-    orgId: 'LSIT FTUI × Arjuna Seni — Lain Waktu (UI Art War 14)',
-    orgEn: 'LSIT FTUI × Arjuna Seni — Lain Waktu (UI Art War 14)',
+    orgId: 'LSIT FTUI × Arjuna Seni - Lain Waktu (UI Art War 14)',
+    orgEn: 'LSIT FTUI × Arjuna Seni - Lain Waktu (UI Art War 14)',
   },
   {
     roleId: 'Editor Film Pendek',
     roleEn: 'Short Film Editor',
-    orgId: 'Kantek Atas Production (KANPROD) — Creation of Mind, Creation of Mine (Teknik Cup, DTE)',
-    orgEn: 'Kantek Atas Production (KANPROD) — Creation of Mind, Creation of Mine (Teknik Cup, Dept. of Electrical Eng.)',
+    orgId: 'Kantek Atas Production (KANPROD) - Creation of Mind, Creation of Mine (Teknik Cup, DTE)',
+    orgEn: 'Kantek Atas Production (KANPROD) - Creation of Mind, Creation of Mine (Teknik Cup, Dept. of Electrical Eng.)',
   },
   {
     roleId: 'Staf Media & Communication',
     roleEn: 'Media & Communication Staff',
-    orgId: 'UI Racing Team (UIRT) — Periode 2026/2027',
-    orgEn: 'UI Racing Team (UIRT) — 2026/2027 Term',
+    orgId: 'UI Racing Team (UIRT) - Periode 2026/2027',
+    orgEn: 'UI Racing Team (UIRT) - 2026/2027 Term',
   },
   {
     roleId: 'Staf Kemahasiswaan',
@@ -145,11 +145,11 @@ export const exportedVideos: ExportedVideo[] = [
     noteEn: 'Single-softbox and dark corridor silhouette lighting experiment.',
   },
 
-  // ---- 02. VIDEOGRAPHY & EVENT (6 — root folder) ----
+  // ---- 02. VIDEOGRAPHY & EVENT (6 - root folder) ----
   {
     slug: 'lemhannas-aftermovie',
-    titleId: 'Lemhannas RI PPNK 75 — Aftermovie',
-    titleEn: 'Lemhannas RI PPNK 75 — Aftermovie',
+    titleId: 'Lemhannas RI PPNK 75 - Aftermovie',
+    titleEn: 'Lemhannas RI PPNK 75 - Aftermovie',
     cat: 'videography',
     tagId: 'Event · 50fps',
     tagEn: 'Event · 50fps',
@@ -164,8 +164,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'lemhannas-teaser',
-    titleId: 'Lemhannas RI PPNK 75 — Teaser',
-    titleEn: 'Lemhannas RI PPNK 75 — Teaser',
+    titleId: 'Lemhannas RI PPNK 75 - Teaser',
+    titleEn: 'Lemhannas RI PPNK 75 - Teaser',
     cat: 'videography',
     tagId: 'Event · 50fps',
     tagEn: 'Event · 50fps',
@@ -180,8 +180,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'exercise-ftui',
-    titleId: 'EXERCISE FTUI — Campus Reel',
-    titleEn: 'EXERCISE FTUI — Campus Reel',
+    titleId: 'EXERCISE FTUI - Campus Reel',
+    titleEn: 'EXERCISE FTUI - Campus Reel',
     cat: 'videography',
     tagId: 'Kampus · 9:16',
     tagEn: 'Campus · 9:16',
@@ -196,8 +196,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'review-msi',
-    titleId: 'MSI Gaming — Product Review & B-Roll',
-    titleEn: 'MSI Gaming — Product Review & B-Roll',
+    titleId: 'MSI Gaming - Product Review & B-Roll',
+    titleEn: 'MSI Gaming - Product Review & B-Roll',
     cat: 'videography',
     tagId: 'Produk · 16:9',
     tagEn: 'Product · 16:9',
@@ -212,8 +212,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'you-visual-study',
-    titleId: 'You — Visual Study',
-    titleEn: 'You — Visual Study',
+    titleId: 'You - Visual Study',
+    titleEn: 'You - Visual Study',
     cat: 'videography',
     tagId: 'Studi Visual · 24fps',
     tagEn: 'Visual Study · 24fps',
@@ -228,8 +228,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'you-extended',
-    titleId: 'You — Extended Cut',
-    titleEn: 'You — Extended Cut',
+    titleId: 'You - Extended Cut',
+    titleEn: 'You - Extended Cut',
     cat: 'videography',
     tagId: 'Studi Visual · 24fps',
     tagEn: 'Visual Study · 24fps',
@@ -246,8 +246,8 @@ export const exportedVideos: ExportedVideo[] = [
   // ---- 03. VIDEO EDIT (7) ----
   {
     slug: 'qawees-vlog',
-    titleId: 'Qawees — Studio & BTS Vlog',
-    titleEn: 'Qawees — Studio & BTS Vlog',
+    titleId: 'Qawees - Studio & BTS Vlog',
+    titleEn: 'Qawees - Studio & BTS Vlog',
     cat: 'video-edit',
     tagId: 'Brand BTS · 60fps',
     tagEn: 'Brand BTS · 60fps',
@@ -262,8 +262,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'sabang-underwater',
-    titleId: 'Sabang — Travel & Underwater',
-    titleEn: 'Sabang — Travel & Underwater',
+    titleId: 'Sabang - Travel & Underwater',
+    titleEn: 'Sabang - Travel & Underwater',
     cat: 'video-edit',
     tagId: 'Travel · 60fps',
     tagEn: 'Travel · 60fps',
@@ -278,8 +278,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'musang-king',
-    titleId: 'Musang King — Mini Dokumenter',
-    titleEn: 'Musang King — Mini Documentary',
+    titleId: 'Musang King - Mini Dokumenter',
+    titleEn: 'Musang King - Mini Documentary',
     cat: 'video-edit',
     tagId: 'Dokumenter · 16:9',
     tagEn: 'Documentary · 16:9',
@@ -294,8 +294,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'karhutla',
-    titleId: 'Karhutla — Video Edukasi',
-    titleEn: 'Karhutla — Awareness Video',
+    titleId: 'Karhutla - Video Edukasi',
+    titleEn: 'Karhutla - Awareness Video',
     cat: 'video-edit',
     tagId: 'Edukasi · 4:3',
     tagEn: 'Awareness · 4:3',
@@ -310,8 +310,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'a-day-in-my-life',
-    titleId: 'A Day In My Life — Zefran Azis',
-    titleEn: 'A Day In My Life — Zefran Azis',
+    titleId: 'A Day In My Life - Zefran Azis',
+    titleEn: 'A Day In My Life - Zefran Azis',
     cat: 'video-edit',
     tagId: 'Personal · 9:16',
     tagEn: 'Personal · 9:16',
@@ -326,8 +326,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'produktif-reel',
-    titleId: 'Produktif — Daily Edit',
-    titleEn: 'Productive — Daily Edit',
+    titleId: 'Produktif - Daily Edit',
+    titleEn: 'Productive - Daily Edit',
     cat: 'video-edit',
     tagId: 'Reel · 9:16',
     tagEn: 'Reel · 9:16',
@@ -342,8 +342,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'daily-vlog',
-    titleId: 'Daily Vlog — Depok',
-    titleEn: 'Daily Vlog — Depok',
+    titleId: 'Daily Vlog - Depok',
+    titleEn: 'Daily Vlog - Depok',
     cat: 'video-edit',
     tagId: 'Vlog · 9:16',
     tagEn: 'Vlog · 9:16',
@@ -360,8 +360,8 @@ export const exportedVideos: ExportedVideo[] = [
   // ---- 04. MOTION GRAPH (3) ----
   {
     slug: 'kanprod-intro',
-    titleId: 'KANPROD — Logo Reveal 4K',
-    titleEn: 'KANPROD — 4K Logo Reveal',
+    titleId: 'KANPROD - Logo Reveal 4K',
+    titleEn: 'KANPROD - 4K Logo Reveal',
     cat: 'motion-graph',
     tagId: 'Motion · 4K',
     tagEn: 'Motion · 4K',
@@ -376,8 +376,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'geledah-rtc-intro',
-    titleId: '#GeledahRTC — Motion Bumper',
-    titleEn: '#GeledahRTC — Motion Bumper',
+    titleId: '#GeledahRTC - Motion Bumper',
+    titleEn: '#GeledahRTC - Motion Bumper',
     cat: 'motion-graph',
     tagId: 'Motion · RTC UI',
     tagEn: 'Motion · RTC UI',
@@ -392,8 +392,8 @@ export const exportedVideos: ExportedVideo[] = [
   },
   {
     slug: 'ae-typography',
-    titleId: 'Kinetic Type — After Effects',
-    titleEn: 'Kinetic Type — After Effects',
+    titleId: 'Kinetic Type - After Effects',
+    titleEn: 'Kinetic Type - After Effects',
     cat: 'motion-graph',
     tagId: 'Motion Study · AE',
     tagEn: 'Motion Study · AE',

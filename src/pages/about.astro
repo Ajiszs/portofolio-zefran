@@ -8,7 +8,7 @@ const portraitOpt = await getImage({ src: portrait, widths: [480, 760], format: 
 const pad2 = (n: number) => String(n).padStart(2, '0');
 ---
 
-<BaseLayout title="About" description={`About ${site.name} — videographer, film editor, and photographer based at Universitas Indonesia.`}>
+<BaseLayout title="About" description={`About ${site.name} - videographer, film editor, and photographer based at Universitas Indonesia.`}>
   <section class="wrap about-head">
     <div class="head-text">
       <p class="meta kicker">
@@ -18,7 +18,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
         Hi, I’m <span class="accent">Zefran.</span>
       </h1>
       <p class="lede intro">
-        Computer Engineering student at Universitas Indonesia (Class of 2025) based in Depok. Outside class, I’ve been shooting, experimenting with lighting, and editing since 2020 — from campus short films and student media to local brands and event coverage.
+        Computer Engineering student at Universitas Indonesia (Class of 2025) based in Depok. Outside class, I've been shooting, experimenting with lighting, and editing since 2020, from campus short films and student media to local brands and event coverage.
       </p>
 
       <div class="sw-pills about-sw">
@@ -130,6 +130,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   .intro {
     color: var(--bone-dim);
     max-width: 52ch;
+    text-align: justify;
   }
   .about-sw {
     margin-top: 6px;

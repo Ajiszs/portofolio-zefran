@@ -30,7 +30,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.concept}`;
+const fullTitle = title ? `${title} - ${site.name}` : `${site.name} - ${site.concept}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const share = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
 const shareUrl = new URL(share.src, Astro.site);

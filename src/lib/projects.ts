@@ -24,8 +24,8 @@ export const primaryLabel = (p: Project) => categoryLabels[p.data.categories[0]]
 
 export const yearLabel = (p: Project) => (p.data.year ? String(p.data.year) : '');
 
-/** "Video & Film — 2026" */
-export const mediumYear = (p: Project) => [primaryLabel(p), yearLabel(p)].filter(Boolean).join(' — ');
+/** "Video & Film · 2026" */
+export const mediumYear = (p: Project) => [primaryLabel(p), yearLabel(p)].filter(Boolean).join(' · ');
 
 /** Number of frames in a photo series (cover + gallery + closing). */
 export const frameCount = (p: Project) =>

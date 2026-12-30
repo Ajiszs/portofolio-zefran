@@ -63,11 +63,7 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--obsidian);
-  background-image:
-    radial-gradient(ellipse 68% 42% at 82% 8%, rgb(127 161 139 / 0.065) 0%, transparent 62%),
-    radial-gradient(ellipse 52% 36% at 12% 72%, rgb(127 161 139 / 0.04) 0%, transparent 58%);
-  background-attachment: fixed;
+  background: var(--obsidian);
   color: var(--bone);
   font-family: var(--font-body);
   font-size: clamp(14.5px, 0.2vw + 14px, 16px);
@@ -263,11 +259,12 @@ button {
   justify-content: space-between;
   align-items: baseline;
   gap: 6px;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #161b18;
+  white-space: nowrap;
 }
 .polaroid .p-cap span:last-child {
   color: #4b6555;
@@ -293,10 +290,7 @@ button {
   color: var(--cream);
 }
 .sw-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--sage);
-  display: inline-block;
+  display: none;
 }
 
 .h-xl {
