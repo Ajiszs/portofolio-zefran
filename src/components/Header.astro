@@ -1,6 +1,5 @@
 ---
 import { site, nav } from '../data/site';
-import T from './T.astro';
 
 const path = Astro.url.pathname;
 ---
@@ -8,65 +7,38 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="wordmark" aria-label={`${site.name} — home`}>
-      {site.name}
+      {site.wordmark}<span class="mark-dot" aria-hidden="true"></span>
     </a>
 
-    <div class="bar-right">
-      <nav aria-label="Main">
-        <ul>
-          {
-            nav.map((item) => {
-              const active = path.startsWith(item.href);
-              return (
-                <li>
-                  <a href={item.href} class="nav-link" aria-current={active ? 'page' : undefined}>
-                    <T id={item.labelId} en={item.labelEn} />
-                  </a>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </nav>
-
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" class="lang-btn" data-set-lang="id">id</button>
-        <span class="lang-sep" aria-hidden="true">/</span>
-        <button type="button" class="lang-btn" data-set-lang="en">en</button>
-      </div>
-    </div>
+    <nav aria-label="Main">
+      <ul>
+        {
+          nav.map((item) => {
+            const active = path.startsWith(item.href);
+            return (
+              <li>
+                <a href={item.href} class="nav-link" aria-current={active ? 'page' : undefined}>
+                  {active && <span class="nav-dot" aria-hidden="true" />}
+                  {item.labelEn}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
   </div>
 </header>
-
-<script>
-  function syncLangButtons() {
-    const cur = document.documentElement.dataset.lang || 'id';
-    document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.setLang === cur));
-    });
-  }
-
-  document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.setLang === 'en' ? 'en' : 'id';
-      document.documentElement.dataset.lang = lang;
-      document.documentElement.lang = lang;
-      localStorage.setItem('za_lang', lang);
-      syncLangButtons();
-    });
-  });
-
-  syncLangButtons();
-</script>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(243 241 235 / 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgb(11 13 12 / 0.88);
+    border-bottom: 1px solid rgb(241 239 232 / 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     view-transition-name: site-header;
   }
   .bar {
@@ -76,71 +48,62 @@ const path = Astro.url.pathname;
     justify-content: space-between;
     gap: 16px;
   }
-  .bar-right {
-    display: flex;
-    align-items: center;
-    gap: clamp(18px, 3vw, 36px);
-  }
   .wordmark {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 13.5px;
+    letter-spacing: 0.06em;
     white-space: nowrap;
+  }
+  .mark-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--sage);
+    display: inline-block;
   }
   ul {
     display: flex;
-    gap: clamp(16px, 2.6vw, 30px);
+    gap: clamp(16px, 2.6vw, 32px);
   }
   .nav-link {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--ink-dim);
-    padding-block: 4px;
-    transition: color 180ms;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    transition: color 240ms;
   }
   .nav-link:hover,
   .nav-link[aria-current='page'] {
-    color: var(--ink);
+    color: var(--bone);
   }
-  .nav-link[aria-current='page'] {
-    font-weight: 500;
-    color: var(--forest);
-  }
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding-left: 16px;
-    border-left: 1px solid var(--line);
-  }
-  .lang-btn {
-    font-size: 12.5px;
-    color: var(--ink-faint);
-    padding: 2px;
-    transition: color 180ms;
-  }
-  .lang-btn:hover {
-    color: var(--ink);
-  }
-  .lang-btn[aria-pressed='true'] {
-    color: var(--forest);
-    font-weight: 500;
-  }
-  .lang-sep {
-    font-size: 11px;
-    color: var(--ink-faint);
+  .nav-dot {
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--sage-bright);
   }
 
   @media (max-width: 520px) {
-    .bar-right {
-      gap: 12px;
+    .wordmark {
+      font-size: 12px;
     }
     ul {
-      gap: 12px;
+      gap: 14px;
     }
-    .lang-switch {
-      padding-left: 10px;
+    .nav-link {
+      font-size: 10px;
+      letter-spacing: 0.1em;
     }
   }
 </style>

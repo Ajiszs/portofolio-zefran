@@ -48,25 +48,19 @@ const ld = [person, ...jsonLd];
 ---
 
 <!doctype html>
-<html lang="id" data-lang="id" id="top">
+<html lang="en" data-lang="en" id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      (function () {
-        document.documentElement.classList.add('js');
-        var saved = localStorage.getItem('za_lang');
-        var lang = saved === 'en' || saved === 'id' ? saved : 'id';
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-      })();
+      document.documentElement.classList.add('js');
     </script>
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#f3f1eb" />
+    <meta name="theme-color" content="#0b0d0c" />
     <meta name="author" content={site.name} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -88,7 +82,7 @@ const ld = [person, ...jsonLd];
     {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
   </head>
   <body>
-    <a class="skip-link" href="#main">Langsung ke konten</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <slot />

@@ -17,12 +17,12 @@ const filters: { key: 'all' | Category; id: string; en: string; count: number }[
 ---
 
 <BaseLayout
-  title="Karya / Work"
-  description="Arsip karya Zefran Azis — film pendek, videografi, pencahayaan, dokumentasi, dan fotografi."
+  title="Work"
+  description="Archive of Zefran Azis — short films, videography, lighting studies, event coverage, and photography."
 >
   <section class="wrap work-head">
-    <p class="meta"><T id={`Arsip — ${pad(projects.length)} proyek`} en={`Archive — ${pad(projects.length)} projects`} /></p>
-    <h1 class="display h-xl"><T id="Karya" en="Work" /></h1>
+    <p class="meta">Archive — {pad(projects.length)} projects</p>
+    <h1 class="display h-xl">Work</h1>
 
     <div class="filters" role="group" aria-label="Filter projects">
       {
@@ -45,9 +45,9 @@ const filters: { key: 'all' | Category; id: string; en: string; count: number }[
   <section class="wrap varch-section" aria-labelledby="all-vid-heading">
     <div class="sec-bar">
       <h2 id="all-vid-heading" class="display h-lg">
-        <T id="Semua video (19)" en="All videos (19)" />
+        All Videos (19)
       </h2>
-      <p class="meta"><T id="Klik baris untuk putar" en="Click any row to play" /></p>
+      <p class="meta">Click any card to play</p>
     </div>
     <VideoArchive />
   </section>
@@ -104,22 +104,24 @@ const filters: { key: 'all' | Category; id: string; en: string; count: number }[
   .filter {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    font-size: 13.5px;
-    font-weight: 400;
+    gap: 7px;
+    min-height: 38px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: var(--bone-dim);
-    transition: color 200ms;
+    transition: color 220ms;
   }
   .filter:hover,
   .filter[aria-pressed='true'] {
-    color: var(--forest);
-  }
-  .filter[aria-pressed='true'] {
-    font-weight: 500;
+    color: var(--bone);
   }
   .dot {
-    display: none;
+    width: 5px;
+    height: 5px;
+    border: 1px solid var(--bone-faint);
+    transition: background-color 220ms, border-color 220ms;
   }
   .filter[aria-pressed='true'] .dot {
     background: var(--sage);

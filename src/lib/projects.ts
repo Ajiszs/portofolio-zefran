@@ -5,8 +5,8 @@ export type Category = Project['data']['categories'][number];
 
 export const categoryLabels: Record<Category, string> = {
   film: 'Video & Film',
-  photography: 'Fotografi',
-  personal: 'Eksperimen',
+  photography: 'Photography',
+  personal: 'Experiments',
 };
 
 /** All published projects, in archive order. */

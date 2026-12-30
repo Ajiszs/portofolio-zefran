@@ -6,28 +6,25 @@ import { site } from '../data/site';
 ---
 
 <BaseLayout
-  title="Kontak / Contact"
-  description={`Hubungi ${site.name} untuk kolaborasi videografi, editing, fotografi, atau magang.`}
+  title="Contact"
+  description={`Contact ${site.name} for videography, film editing, photography, or creative collaborations.`}
 >
   <ContactBlock headingLevel="h1" />
 
   <section class="wrap details" aria-label="Availability">
-    <h2 class="meta label"><T id="Kolaborasi" en="Collaborations" /></h2>
+    <h2 class="meta label">Collaborations</h2>
     <div class="detail-body">
       <p class="lede">
-        <T
-          id="Kalau lagi butuh videografer, editor, fotografer, atau sekadar mau ngajak kolaborasi proyek visual di area Depok & Jakarta, langsung chat atau kirim email aja."
-          en="If you need a videographer, editor, photographer, or want to collaborate on a visual project around Depok & Jakarta, just send a message or email."
-        />
+        If you need a videographer, editor, photographer, or want to collaborate on a visual project around Depok &amp; Jakarta, just send a message or email.
       </p>
       <dl class="quick-info">
         <div>
-          <dt class="meta"><T id="Domisili" en="Location" /></dt>
-          <dd><T id={site.location} en={site.locationEn} /></dd>
+          <dt class="meta">Location</dt>
+          <dd>{site.locationEn}</dd>
         </div>
         <div>
-          <dt class="meta"><T id="Kampus" en="University" /></dt>
-          <dd><T id={site.university} en={site.universityEn} /></dd>
+          <dt class="meta">University</dt>
+          <dd>{site.universityEn}</dd>
         </div>
       </dl>
     </div>

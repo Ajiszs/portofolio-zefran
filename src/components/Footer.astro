@@ -1,19 +1,18 @@
 ---
 import { site } from '../data/site';
-import T from './T.astro';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap foot-bar">
-    <p class="meta">© {year} {site.name}, Depok</p>
+    <p class="meta">© {year} {site.name} · Universitas Indonesia</p>
     <ul class="meta socials" aria-label="Links">
       <li><a class="link" href={`mailto:${site.email}`}>Email</a></li>
       <li><a class="link" href={site.whatsapp.url} rel="me noopener" target="_blank">WhatsApp</a></li>
     </ul>
     <a href="#top" class="meta link back">
-      <T id="Ke atas ↑" en="Top ↑" />
+      Back to top <span class="arrow up" aria-hidden="true">↑</span>
     </a>
   </div>
 </footer>
@@ -21,7 +20,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer {
     border-top: 1px solid var(--line);
-    padding-block: 24px;
+    padding-block: 22px;
   }
   .foot-bar {
     display: flex;
@@ -33,5 +32,12 @@ const year = new Date().getFullYear();
   .socials {
     display: flex;
     gap: 24px;
+  }
+  .socials a,
+  .back {
+    color: var(--bone);
+  }
+  .back:hover .up {
+    transform: translateY(-2px);
   }
 </style>
