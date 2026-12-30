@@ -4,12 +4,12 @@ categories: [film]
 year: 2026
 order: 5
 featured: true
-summary: Video profil kampus UI berformat vertikal 9:16 dengan cahaya natural sore, momen Bis Kuning, dan framing koridor simetris.
-location: Fakultas Teknik, Universitas Indonesia
-equipment: Sony α6400 · Lensa Kit & 35mm Meike · DaVinci Resolve Studio · 9:16 24fps
-role: Videografer · Editor · Color
+summary: Vertical 9:16 campus visual reel at Universitas Indonesia built around late-afternoon natural light, yellow campus bus moments, and symmetrical corridors.
+location: Faculty of Engineering, Universitas Indonesia
+equipment: Sony α6400 · Kit Lens & 35mm Meike · DaVinci Resolve Studio · 9:16 24fps
+role: Videographer · Editor · Color
 credits:
-  - role: Videografi, Editing & Color
+  - role: Videography, Editing & Color
     name: Zefran Azis
 
 cover: ../../assets/projects/alepo-ftui/alepo-01.jpg
@@ -26,7 +26,7 @@ gallery:
     span: 4
     start: 1
   - src: ../../assets/projects/alepo-ftui/alepo-03.jpg
-    alt: Back-lit silhouette walking down a green campus corridor.
+    alt: Backlit silhouette walking down a green campus corridor.
     span: 4
     start: 5
   - src: ../../assets/projects/alepo-ftui/alepo-04.jpg
@@ -35,4 +35,4 @@ gallery:
     start: 9
 ---
 
-Memanfaatkan cahaya natural sore dan komposisi arsitektur koridor di lingkungan Fakultas Teknik Universitas Indonesia.
+Built around natural afternoon sunlight and architectural corridor framing across the Faculty of Engineering at Universitas Indonesia.

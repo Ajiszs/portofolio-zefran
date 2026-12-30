@@ -4,13 +4,13 @@ categories: [film]
 year: 2026
 order: 2
 featured: true
-summary: Film pendek psychological thriller 16 menit produksi Kantek Atas Production (KANPROD) untuk lomba Teknik Cup mewakili Departemen Teknik Elektro FTUI. Menangani editing dalam format 4K 4:3.
+summary: A 16-minute psychological thriller by Kantek Atas Production (KANPROD) for Teknik Cup representing the Dept. of Electrical Engineering FTUI, edited in 4K 4:3.
 location: Depok & Jakarta
 equipment: DaVinci Resolve Studio · 4K 4:3 (2880×2160) · 24fps
-role: Editor Film Pendek
+role: Short Film Editor
 credits:
-  - role: Produksi
-    name: Kantek Atas Production (KANPROD) - Dept. Teknik Elektro FTUI
+  - role: Production
+    name: Kantek Atas Production (KANPROD), Dept. of Electrical Engineering FTUI
   - role: Editor
     name: Zefran Azis
   - role: Director of Photography
@@ -21,7 +21,7 @@ credits:
     name: Ali Zhafiri
 
 cover: ../../assets/projects/creation-of-mind/comcom_bed.jpg
-coverAlt: Adegan overhead dua karakter di ranjang dengan pencahayaan hangat dari film pendek Creation of Mind, Creation of Mine.
+coverAlt: Warm overhead bedroom scene from Creation of Mind, Creation of Mine.
 
 video:
   provider: file
@@ -30,25 +30,25 @@ video:
 
 gallery:
   - src: ../../assets/projects/creation-of-mind/comcom_pov.jpg
-    alt: Frame low-angle bernuansa biru dingin dari adegan klimaks Creation of Mind, Creation of Mine.
+    alt: Cool blue low-angle climax frame from Creation of Mind, Creation of Mine.
     span: 6
     start: 1
   - src: ../../assets/projects/creation-of-mind/comcom_corridor.jpg
-    alt: Adegan lorong gelap bernuansa biru mencekam dari film pendek KANPROD.
+    alt: Dark blue-toned hallway scene from the KANPROD short film.
     span: 6
     start: 7
   - src: ../../assets/projects/creation-of-mind/comcom_dinner.jpg
-    alt: Percakapan over-the-shoulder di meja makan dengan cahaya ruang hangat.
+    alt: Over-the-shoulder dinner conversation under warm room lighting.
     span: 6
     start: 1
   - src: ../../assets/projects/creation-of-mind/comcom_night.jpg
-    alt: Potret karakter malam hari dengan pencahayaan dingin luar ruang.
+    alt: Nighttime outdoor character portrait in cool ambient light.
     span: 6
     start: 7
   - src: ../../assets/projects/creation-of-mind/comcom_poster.jpg
-    alt: Poster resmi film pendek Creation of Mind, Creation of Mine oleh Kantek Atas Production.
+    alt: Official poster for Creation of Mind, Creation of Mine by Kantek Atas Production.
     span: 6
     start: 4
 ---
 
-Menangani penyuntingan penuh film pendek berdurasi 16 menit untuk lomba Teknik Cup mewakili Departemen Teknik Elektro FTUI - membangun tensi psikologis, ritme potongan antar ruang hangat dan dingin, serta menjaga alur visual dalam rasio 4:3 (4K).
+Edited the full 16-minute short film for Teknik Cup representing the Department of Electrical Engineering FTUI, focusing on psychological pacing, tension between warm and cold spaces, and visual continuity in 4K 4:3.

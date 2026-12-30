@@ -4,11 +4,11 @@ categories: [photography]
 year: 2023
 order: 11
 featured: false
-summary: Dua motor sport biru dan merah gelap di depan dinding grafiti - bermain kontras warna objek dan latar mural.
+summary: Blue and dark red sport motorcycles framed against a street graffiti wall, balancing paint color against mural textures.
 equipment: Sony α6400
-role: Fotografer
+role: Photographer
 credits:
-  - role: Fotografer
+  - role: Photographer
     name: Zefran Azis
 
 cover: ../../assets/projects/mural/mural-01.jpg
@@ -37,4 +37,4 @@ closing:
   alt: The red motorcycle in low sun on a pavement edge, grass and palm trees behind.
 ---
 
-Diambil pada pagi hari untuk menjaga warna mural dan cat motor tetap seimbang tanpa bayangan keras.
+Shot in morning light to keep both the mural artwork and motorcycle paint balanced without harsh shadows.

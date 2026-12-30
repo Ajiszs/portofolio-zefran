@@ -4,18 +4,18 @@ categories: [film, photography]
 year: 2026
 order: 4
 featured: true
-summary: Dokumentasi BTS produksi 60fps, penataan lampu softbox Godox, dan pemotretan katalog editorial untuk brand lokal Qawees.
+summary: Behind-the-scenes 60fps production coverage, Godox softbox lighting setup, and editorial catalog photography for local apparel brand Qawees.
 location: Jakarta
-equipment: Sony α6400 · Lensa Kit & 35mm Meike · Godox Softbox · 60fps
-role: Videografer · Fotografer · Lighting
+equipment: Sony α6400 · Kit Lens & 35mm Meike · Godox Softbox · 60fps
+role: Videographer · Photographer · Lighting
 credits:
-  - role: Kamera, Lighting & Edit
+  - role: Camera, Lighting & Edit
     name: Zefran Azis
-  - role: Klien
+  - role: Client
     name: Qawees
 
 cover: ../../assets/projects/qawees-studio/qawees-glassblock.jpg
-coverAlt: Potret editorial katalog brand lokal Qawees di depan dinding glass-block biru.
+coverAlt: Editorial apparel portrait for local brand Qawees in front of a blue glass-block wall.
 
 video:
   provider: file
@@ -24,16 +24,16 @@ video:
 
 gallery:
   - src: ../../assets/projects/qawees-studio/qawees-industrial.jpg
-    alt: Potret editorial di depan pintu metal industrial dengan pencahayaan hangat.
+    alt: Editorial portrait in front of an industrial metal door under warm lighting.
     span: 6
     start: 1
   - src: ../../assets/projects/qawees-studio/studio-red.jpg
-    alt: Potret studio berlatar backdrop merah dengan kontras warna tegas.
+    alt: High-contrast studio portrait against a solid red backdrop.
     span: 6
     start: 7
   - src: ../../assets/projects/qawees-studio/studio-white.jpg
-    alt: Potret high-key studio berlatar putih bersih dengan depth of field dangkal.
+    alt: Clean high-key white studio portrait with shallow depth of field.
     span: 12
 ---
 
-Menangani dokumentasi behind-the-scenes berformat 60fps sekaligus pemotretan katalog studio dan editorial dengan memanfaatkan tekstur ruang glass-block, backdrop warna solid, dan setup softbox Godox.
+Shot both the 60fps behind-the-scenes production vlog and the studio catalog stills, combining architectural glass-block textures, solid color backdrops, and controlled Godox softbox lighting.

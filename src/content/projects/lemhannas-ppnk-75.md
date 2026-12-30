@@ -4,16 +4,21 @@ categories: [film]
 year: 2026
 order: 6
 featured: true
-summary: Liputan forum resmi, seri teaser cepat, dan aftermovie 90 detik 50fps untuk acara PPNK 75 Lemhannas RI.
+summary: Institutional forum coverage, fast-cut teaser series, and a 90-second 50fps aftermovie for Lemhannas RI PPNK Cohort 75.
 location: Jakarta
-equipment: Sony α6400 · Lensa Kit · 1080p 50fps · DaVinci Resolve Studio
-role: Videografer · Editor
+equipment: Sony α6400 · Kit Lens · 1080p 50fps · DaVinci Resolve Studio
+role: Videographer · Editor
 credits:
-  - role: Videografi & Editing
+  - role: Videography & Editing
     name: Zefran Azis
 
 cover: ../../assets/projects/lemhannas-ppnk-75/lemhanas-01.jpg
 coverAlt: Speakers and panel members during the PPNK 75 forum at Lemhannas RI.
+
+video:
+  provider: file
+  id: /video/exported/lemhannas-aftermovie.mp4
+  ratio: "16 / 9"
 
 gallery:
   - src: ../../assets/projects/lemhannas-ppnk-75/lemhanas-02.jpg
@@ -26,4 +31,4 @@ gallery:
     start: 7
 ---
 
-Direkam pada 50fps untuk fleksibilitas slow-motion di bawah pencahayaan auditorium campuran, diedit menjadi rangkaian teaser cepat dan aftermovie 90 detik.
+Shot at 50fps for clean slow-motion flexibility under mixed auditorium lighting, edited into a quick-turnaround teaser and a 90-second official aftermovie.

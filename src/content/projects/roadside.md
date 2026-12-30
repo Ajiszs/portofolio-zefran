@@ -4,11 +4,11 @@ categories: [photography]
 year: 2022
 order: 10
 featured: false
-summary: Sesi foto pagi dua motor di pinggir pagar jalan - fokus pada siluet, detail knalpot, dan cahaya pagi.
+summary: Early morning motorcycle session along a roadside guardrail, focusing on clean silhouettes, exhaust details, and low morning light.
 equipment: Sony α6400
-role: Fotografer
+role: Photographer
 credits:
-  - role: Fotografer
+  - role: Photographer
     name: Zefran Azis
 
 cover: ../../assets/projects/roadside/roadside-01.jpg
@@ -41,4 +41,4 @@ closing:
   alt: The scooter seen from behind and above, parked against the guardrail and grass verge.
 ---
 
-Diambil pagi hari dengan cahaya matahari rendah menggunakan Sony α6400.
+Captured in low early-morning sun on the Sony α6400.

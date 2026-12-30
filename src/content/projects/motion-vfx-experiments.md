@@ -1,21 +1,21 @@
 ---
-title: KANPROD & Eksperimen VFX
+title: KANPROD & VFX Experiments
 categories: [film, personal]
 year: 2026
 order: 8
 featured: true
-summary: Animasi logo 4K Kantek Atas Production (Teknik Cup, Dept. Teknik Elektro), uji coba masking VFX studio softbox, ulasan produk MSI, dan footage underwater 60fps Sabang.
+summary: 4K analog logo reveal for Kantek Atas Production (Teknik Cup, Dept. of Electrical Engineering), studio softbox clone masking test, MSI product B-roll, and 60fps Sabang underwater footage.
 location: Depok & Sabang
 equipment: After Effects · DaVinci Resolve · Studio Softbox · Action Cam
 role: Editor · Motion · VFX
 credits:
   - role: Editor, Motion & VFX
     name: Zefran Azis
-  - role: Organisasi
-    name: Kantek Atas Production (KANPROD) - Dept. Teknik Elektro FTUI
+  - role: Organization
+    name: Kantek Atas Production (KANPROD), Dept. of Electrical Engineering FTUI
 
 cover: ../../assets/projects/motion-vfx-experiments/kanprod-01.jpg
-coverAlt: Animasi logo Kantek Atas Production bertekstur kertas analog 4K.
+coverAlt: Analog paper-textured 4K logo reveal for Kantek Atas Production.
 
 video:
   provider: file
@@ -24,16 +24,16 @@ video:
 
 gallery:
   - src: ../../assets/projects/motion-vfx-experiments/vfx-clone-01.jpg
-    alt: Eksperimen kompositing multi-klon dengan pencahayaan studio softbox di After Effects.
+    alt: Multi-clone compositing experiment shot under a studio softbox in After Effects.
     span: 6
     start: 1
   - src: ../../assets/projects/motion-vfx-experiments/review-msi-01.jpg
-    alt: B-roll ulasan laptop MSI dengan pencahayaan meja kerja hangat.
+    alt: MSI gaming laptop product B-roll under warm desk lighting.
     span: 6
     start: 7
   - src: ../../assets/projects/motion-vfx-experiments/sabang-01.jpg
-    alt: Rekaman terumbu karang underwater 60fps di Sabang, Aceh.
+    alt: Underwater 60fps reef footage shot in Sabang, Aceh.
     span: 12
 ---
 
-Ruang eksplorasi untuk mencoba hal teknis baru - animasi logo 4K bertekstur analog untuk KANPROD (Teknik Cup Dept. Teknik Elektro), pengujian locked-off softbox untuk masking VFX di After Effects, lighting produk, hingga color grading footage underwater.
+A technical playground for testing new ideas: an analog-textured 4K logo reveal for KANPROD, locked-off softbox clone masking in After Effects, warm product lighting, and underwater color grading.

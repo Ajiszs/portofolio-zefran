@@ -4,14 +4,14 @@ categories: [film]
 year: 2026
 order: 1
 featured: true
-summary: Film pendek 12 menit produksi LSIT FTUI × Arjuna Seni untuk UI Art War 14. Menangani offline editing hingga picture lock dalam 2.39:1 CinemaScope.
+summary: A 12-minute narrative short film by LSIT FTUI × Arjuna Seni for UI Art War 14. Handled full offline editing through picture lock in 2.39:1 CinemaScope.
 location: Depok & Jakarta
 equipment: DaVinci Resolve Studio · 2K CinemaScope 2.39:1 · 24fps
-role: Editor Film Pendek
+role: Short Film Editor
 credits:
-  - role: Produksi
+  - role: Production
     name: LSIT FTUI × Arjuna Seni (UI Art War 14)
-  - role: Sutradara
+  - role: Director
     name: Baihaqi Bamazruk
   - role: Director of Photography
     name: Rahmadi Fatariski Hardjoprakoso
@@ -21,7 +21,7 @@ credits:
     name: Luthfan Ali Zhafiri
 
 cover: ../../assets/projects/lain-waktu/lain-waktu-01.jpg
-coverAlt: Adegan meja makan CinemaScope dari film pendek Lain Waktu.
+coverAlt: CinemaScope dining table scene from the short film Lain Waktu.
 
 video:
   provider: file
@@ -30,16 +30,16 @@ video:
 
 gallery:
   - src: ../../assets/projects/lain-waktu/lain-waktu-02.jpg
-    alt: Adegan makan bersama di meja makan dengan pencahayaan ruang hangat.
+    alt: Warm interior dinner scene around the family table.
     span: 6
     start: 1
   - src: ../../assets/projects/lain-waktu/lain-waktu-03.jpg
-    alt: Percakapan dua karakter di meja kayu dengan cahaya praktikal hangat.
+    alt: Two-person dialogue across a wooden table lit with warm practical lamps.
     span: 6
     start: 7
   - src: ../../assets/projects/lain-waktu/lain-waktu-04.jpg
-    alt: Adegan dialog ruang tamu dengan kontras cahaya rendah.
+    alt: Low-key living room dialogue scene with soft shadow contrast.
     span: 12
 ---
 
-Menangani seluruh alur offline editing dari tiga hari syuting - manajemen proxy, sinkronisasi audio multi-track, pengaturan ritme dialog dan J/L cut, hingga picture lock di DaVinci Resolve Studio.
+Handled the entire offline editing workflow across three shoot days, including proxy management, multi-track audio syncing, dialogue pacing, J/L cuts, and final picture lock in DaVinci Resolve Studio.

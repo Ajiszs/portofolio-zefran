@@ -4,11 +4,11 @@ categories: [photography]
 year: 2024
 order: 7
 featured: true
-summary: Potret di koridor belakang gedung dengan cahaya lampu neon praktikal, tanda exit, dan roller shutter.
+summary: Back-corridor editorial portraits lit by practical fluorescent tubes, green exit signs, and blue roller shutters.
 equipment: Sony α6400 · 35mm Meike
-role: Fotografer
+role: Photographer
 credits:
-  - role: Fotografer
+  - role: Photographer
     name: Zefran Azis
 
 cover: ../../assets/projects/westside/westside-01.jpg
@@ -75,4 +75,4 @@ closing:
   alt: The three stand together under the corridor lights, looking straight into the lens.
 ---
 
-Eksplorasi potret editorial dengan cahaya praktikal lorong dan framing simetris menggunakan Sony α6400 dan lensa 35mm Meike.
+Editorial portrait series built around practical hallway lighting and symmetrical framing on the Sony α6400 and 35mm Meike lens.

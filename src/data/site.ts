@@ -69,6 +69,7 @@ export const experiences = [
 ] as const;
 
 export const nav = [
+  { labelId: 'Rangkuman', labelEn: 'Overview', href: '/overview/' },
   { labelId: 'Karya', labelEn: 'Work', href: '/work/' },
   { labelId: 'Profil', labelEn: 'About', href: '/about/' },
   { labelId: 'Kontak', labelEn: 'Contact', href: '/contact/' },

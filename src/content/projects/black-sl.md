@@ -4,11 +4,11 @@ categories: [photography]
 year: 2022
 order: 8
 featured: true
-summary: Mercedes-Benz SL roadster hitam di jalanan rindang di bawah langit mendung - detail bodi, velg, dan kabin.
+summary: Black Mercedes-Benz SL roadster on a tree-lined street under overcast light, highlighting body lines, wheels, and cabin details.
 equipment: Sony α6400
-role: Fotografer
+role: Photographer
 credits:
-  - role: Fotografer
+  - role: Photographer
     name: Zefran Azis
 
 cover: ../../assets/projects/black-sl/black-sl-01.jpg
@@ -28,7 +28,7 @@ gallery:
     span: 6
     start: 7
   - src: ../../assets/projects/black-sl/black-sl-05.jpg
-    alt: The cabin seen from the driver's door - steering wheel, dashboard and air vents in shadow.
+    alt: The cabin seen from the driver's door, showing the steering wheel, dashboard and air vents in shadow.
     span: 8
     start: 5
 
@@ -37,4 +37,4 @@ closing:
   alt: Rear three-quarter view of the roadster under a cloudy sky, trees on either side.
 ---
 
-Sesi foto otomotif dengan cahaya mendung natural yang melembutkan pantulan bodi hitam metalik.
+Automotive photo session under soft overcast daylight that keeps reflections across the metallic black paint clean and controlled.

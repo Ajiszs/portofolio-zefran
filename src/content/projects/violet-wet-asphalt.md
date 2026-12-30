@@ -4,11 +4,11 @@ categories: [photography]
 year: 2022
 order: 9
 featured: true
-summary: Motor sport ungu dengan velg merah setelah hujan - kontras warna kuat di atas aspal basah dan beton abu-abu.
+summary: Purple sport motorcycle with red wheels shot right after rain, playing bold color contrast against wet dark asphalt and concrete.
 equipment: Sony α6400
-role: Fotografer
+role: Photographer
 credits:
-  - role: Fotografer
+  - role: Photographer
     name: Zefran Azis
 
 cover: ../../assets/projects/violet-wet-asphalt/violet-wet-asphalt-01.jpg
@@ -33,4 +33,4 @@ closing:
   alt: The rider, dressed in black, sits on the purple motorcycle with arms crossed.
 ---
 
-Memanfaatkan pantulan aspal basah selepas hujan dan cahaya mendung merata dengan Sony α6400.
+Shot on the Sony α6400 using wet-asphalt reflections after rainfall and even overcast sky light.

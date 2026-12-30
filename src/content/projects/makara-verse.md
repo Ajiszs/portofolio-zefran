@@ -4,12 +4,12 @@ categories: [film]
 year: 2026
 order: 7
 featured: true
-summary: Produksi talkshow multi-kamera untuk Radio Telekomunikasi Cipta (RTC UI) - penataan cahaya ruangan hangat, switching multi-angle, dan subtitling.
+summary: Multi-camera talkshow production for Radio Telekomunikasi Cipta (RTC UI), handling warm interior lighting, multi-angle switching, and subtitling.
 location: Universitas Indonesia, Depok
 equipment: Multi-Cam 1080p · DaVinci Resolve Studio
-role: Staf Creative Production · Kamera · Editor
+role: Creative Production Staff · Camera · Editor
 credits:
-  - role: Staf Creative Production
+  - role: Creative Production Staff
     name: Zefran Azis (RTC UI)
 
 cover: ../../assets/projects/makara-verse/makver-01.jpg
@@ -22,4 +22,4 @@ gallery:
     start: 2
 ---
 
-Diproduksi sebagai bagian dari Creative Production RTC UI - mencakup sinkronisasi multi-kamera, pencahayaan ruangan hangat, color matching antar kamera, dan subtitling.
+Produced as part of RTC UI Creative Production, covering multi-camera synchronization, warm interior lighting, cross-camera color matching, and final subtitling.

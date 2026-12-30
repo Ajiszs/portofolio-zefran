@@ -4,18 +4,18 @@ categories: [film, personal]
 year: 2026
 order: 3
 featured: true
-summary: Eksperimen pencahayaan single softbox dan siluet lorong gelap untuk suasana tegang, dipadukan studi gerak kamera dan transisi cahaya golden hour (You).
+summary: Single-softbox lighting and dark corridor silhouette experiment built for spatial tension, paired with camera movement and golden hour transition studies (You).
 location: Depok & Jakarta
-equipment: Sony α6400 · Lensa Kit & 35mm Meike · Single Softbox · 24fps
-role: Kamera · Lighting · Editing
+equipment: Sony α6400 · Kit Lens & 35mm Meike · Single Softbox · 24fps
+role: Camera · Lighting · Editing
 credits:
-  - role: Kamera, Lighting & Edit
+  - role: Camera, Lighting & Edit
     name: Zefran Azis
-  - role: Produksi
-    name: RTC UI & Eksperimen Pribadi
+  - role: Production
+    name: RTC UI & Personal Experiments
 
 cover: ../../assets/projects/rtc-short-horror/horror-02.jpg
-coverAlt: Siluet dua figur di ambang pintu lorong gelap dengan satu softbox terang sebagai sumber cahaya utama.
+coverAlt: Two silhouetted figures in a dark corridor doorway lit by a single softbox.
 
 video:
   provider: file
@@ -24,21 +24,21 @@ video:
 
 gallery:
   - src: ../../assets/projects/rtc-short-horror/horror-01.jpg
-    alt: Frame ruangan hangat minimalis dengan kontras bayangan lembut dari satu softbox.
+    alt: Minimalist warm room with soft shadow falloff from a single softbox.
     span: 6
     start: 1
   - src: ../../assets/projects/rtc-short-horror/horror-03.jpg
-    alt: Siluet punggung karakter menghadap sumber cahaya utama di ruangan gelap.
+    alt: Backlit silhouette facing the key light inside a dark room.
     span: 6
     start: 7
   - src: ../../assets/projects/rtc-short-horror/you-sunset.jpg
-    alt: Frame golden hour menghadap matahari terbenam dari eksperimen visual You.
+    alt: Golden hour sunset silhouette from the You visual study.
     span: 6
     start: 1
   - src: ../../assets/projects/rtc-short-horror/you-garage.jpg
-    alt: Pergerakan kamera mengikuti subjek di gedung parkir dengan cahaya lampu hangat.
+    alt: Handheld camera tracking through a warm-lit parking deck.
     span: 6
     start: 7
 ---
 
-Fokus utama proyek ini adalah membangun suasana hanya dengan satu sumber cahaya (single softbox) dan ruang bayangan yang dalam, lalu melatih pergerakan kamera dinamis serta transisi cahaya ruang parkir ke golden hour.
+Focused on shaping mood with just a single softbox and deep negative fill, alongside practicing dynamic camera tracking and light transitions from an indoor parking deck into golden hour.

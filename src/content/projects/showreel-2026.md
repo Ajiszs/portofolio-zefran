@@ -1,19 +1,19 @@
 ---
-title: Cuplikan Hasil Edit
+title: Editing Showreel
 categories: [film]
 year: 2026
 order: 0
 featured: true
-summary: Kompilasi 1 menit 33 detik - film pendek (Lain Waktu & Creation of Mind, Creation of Mine), eksperimen pencahayaan, visual kampus, brand BTS, dokumentasi acara, motion graphics, dan fotografi.
+summary: A 1-minute 33-second compilation covering short films (Lain Waktu & Creation of Mind, Creation of Mine), lighting studies, campus visuals, brand BTS, event coverage, motion graphics, and photography.
 location: Depok & Jakarta
-equipment: Sony α6400 · Lensa Kit & 35mm Meike · DaVinci Resolve Studio · After Effects
-role: Videografer · Editor · Motion
+equipment: Sony α6400 · Kit Lens & 35mm Meike · DaVinci Resolve Studio · After Effects
+role: Videographer · Editor · Motion
 credits:
-  - role: Kamera, Editing & Motion
+  - role: Camera, Editing & Motion
     name: Zefran Azis
 
 cover: ../../assets/projects/showreel-2026/showreel-cover.jpg
-coverAlt: Cuplikan Hasil Edit 2026 Zefran Azis.
+coverAlt: 2026 Editing Showreel by Zefran Azis.
 
 video:
   provider: file
@@ -22,16 +22,16 @@ video:
 
 gallery:
   - src: ../../assets/projects/showreel-2026/showreel-01.jpg
-    alt: Adegan meja makan dari film pendek Lain Waktu dalam format 2.39:1 CinemaScope.
+    alt: Dining table scene from the short film Lain Waktu in 2.39:1 CinemaScope.
     span: 12
   - src: ../../assets/projects/showreel-2026/showreel-02.jpg
-    alt: Framing koridor simetris dari video profil EXERCISE FTUI.
+    alt: Symmetrical corridor framing from the EXERCISE FTUI campus reel.
     span: 5
     start: 1
   - src: ../../assets/projects/showreel-2026/showreel-03.jpg
-    alt: Dokumentasi forum resmi Lemhannas RI PPNK 75.
+    alt: Institutional forum coverage at Lemhannas RI PPNK 75.
     span: 7
     start: 6
 ---
 
-Rangkuman cuplikan hasil edit terbaru - mencakup editing film pendek, studi cahaya dan pergerakan kamera, konten kampus & brand, liputan acara resmi, serta eksperimen motion graphics dan VFX.
+A condensed look at recent editing and camera work, bringing together narrative short films, single-softbox lighting studies, campus and local brand shoots, institutional event coverage, and After Effects motion experiments.
