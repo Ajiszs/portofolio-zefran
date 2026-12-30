@@ -4,7 +4,7 @@ categories: [film]
 year: 2026
 order: 0
 featured: true
-summary: A 1-minute 33-second compilation covering short films (Lain Waktu & Creation of Mind, Creation of Mine), lighting studies, campus visuals, brand BTS, event coverage, motion graphics, and photography.
+summary: Kompilasi 1 menit 33 detik — film pendek (Lain Waktu & Creation of Mind, Creation of Mine), eksperimen pencahayaan, visual kampus, brand BTS, dokumentasi acara, motion graphics, dan fotografi.
 location: Depok & Jakarta
 equipment: Sony α6400 · Kit Lens & 35mm Meike · DaVinci Resolve Studio · After Effects
 role: Videographer · Editor · Motion

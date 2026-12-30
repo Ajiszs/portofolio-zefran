@@ -25,7 +25,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     <p class="meta kicker">One-Page Summary</p>
     <h1 class="display h-xl ov-title">Overview<span class="accent">.</span></h1>
     <p class="ov-sub">
-      A quick snapshot of everything I have worked on so far. Click any project below to jump straight to its full breakdown and video.
+      A concise one-page summary of what I have built and worked on. Click any item to open its full project page.
     </p>
   </section>
 
@@ -166,9 +166,10 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   .ov-sub {
     margin-top: 10px;
     color: var(--bone-dim);
-    max-width: 58ch;
+    max-width: 56ch;
     font-size: 14.5px;
-    text-align: justify;
+    line-height: 1.65;
+    text-align: left;
   }
 
   .ov-body {

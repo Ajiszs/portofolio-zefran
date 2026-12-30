@@ -15,15 +15,11 @@ const Heading = headingLevel;
     <div class="contact-left" data-reveal>
       <p class="meta label">
         {number && <span class="num">{number}</span>}
-        <span class="mark">*</span>
         Contact
       </p>
       <Heading id="contact-heading" class="display-black headline">
         LET'S WORK<br /><span class="accent">TOGETHER.</span>
       </Heading>
-      <div class="long-arrow contact-arrow" aria-hidden="true">
-        <span class="shaft"></span><span class="tip">→</span>
-      </div>
       <p class="invite">
         Open for collaborations, freelance shoots, short film editing, photography, and event coverage around Depok &amp; Jakarta.
       </p>
@@ -74,14 +70,11 @@ const Heading = headingLevel;
   .headline .accent {
     color: var(--sage);
   }
-  .contact-arrow {
-    max-width: 340px;
-    margin-block: 2px;
-  }
   .invite {
     color: var(--bone-dim);
     max-width: 48ch;
     font-size: 14.5px;
+    text-align: left;
   }
   .channels {
     display: grid;

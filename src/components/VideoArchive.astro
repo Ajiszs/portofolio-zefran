@@ -13,23 +13,18 @@ const counts = {
 <div class="varch" data-video-archive>
   <div class="varch-filters" role="group" aria-label="Filter videos">
     <button type="button" class="v-tab" data-vcat="all" aria-pressed="true">
-      <span class="v-dot" aria-hidden="true"></span>
       All <span class="v-cnt">{counts.all}</span>
     </button>
     <button type="button" class="v-tab" data-vcat="short-film" aria-pressed="false">
-      <span class="v-dot" aria-hidden="true"></span>
       Short Films <span class="v-cnt">{counts['short-film']}</span>
     </button>
     <button type="button" class="v-tab" data-vcat="videography" aria-pressed="false">
-      <span class="v-dot" aria-hidden="true"></span>
       Videography &amp; Event <span class="v-cnt">{counts.videography}</span>
     </button>
     <button type="button" class="v-tab" data-vcat="video-edit" aria-pressed="false">
-      <span class="v-dot" aria-hidden="true"></span>
       Video Edit <span class="v-cnt">{counts['video-edit']}</span>
     </button>
     <button type="button" class="v-tab" data-vcat="motion-graph" aria-pressed="false">
-      <span class="v-dot" aria-hidden="true"></span>
       Motion <span class="v-cnt">{counts['motion-graph']}</span>
     </button>
   </div>
@@ -52,10 +47,12 @@ const counts = {
             <span class="v-play" aria-hidden="true">
               <span class="v-tri"></span>
             </span>
-            <span class="v-dur">{v.duration}</span>
           </span>
           <span class="v-info">
-            <span class="v-title">{v.titleEn}</span>
+            <span class="v-head">
+              <span class="v-title">{v.titleEn}</span>
+              <span class="v-dur">{v.duration}</span>
+            </span>
             <span class="v-tag">{v.tagEn} · {v.ratio}</span>
           </span>
         </button>
@@ -146,8 +143,8 @@ const counts = {
   .varch-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 22px;
-    margin-bottom: 20px;
+    gap: 6px 24px;
+    margin-bottom: 22px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
   }
@@ -171,11 +168,8 @@ const counts = {
   .v-tab[aria-pressed='true'] {
     border-bottom-color: var(--sage-bright);
   }
-  .v-dot {
-    display: none;
-  }
   .v-cnt {
-    font-size: 9.5px;
+    font-size: 10px;
     color: var(--bone-faint);
   }
   .v-tab[aria-pressed='true'] .v-cnt {
@@ -185,13 +179,13 @@ const counts = {
   .varch-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px 16px;
+    gap: 24px 18px;
   }
   .v-card {
     display: flex;
     flex-direction: column;
     text-align: left;
-    gap: 8px;
+    gap: 9px;
   }
   .v-card[hidden] {
     display: none;
@@ -212,7 +206,7 @@ const counts = {
   }
   .v-card:hover .v-thumb img {
     transform: scale(1.03);
-    opacity: 0.85;
+    opacity: 0.88;
   }
   .v-play {
     position: absolute;
@@ -220,20 +214,20 @@ const counts = {
     display: grid;
     place-items: center;
     opacity: 0;
-    transition: opacity 240ms var(--ease);
-    background: rgb(11 13 12 / 0.28);
+    transition: opacity 220ms var(--ease);
+    background: rgb(11 13 12 / 0.32);
   }
   .v-card:hover .v-play,
   .v-card:focus-visible .v-play {
     opacity: 1;
   }
   .v-tri {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     display: grid;
     place-items: center;
-    background: rgb(11 13 12 / 0.82);
-    border: 1px solid var(--sage);
+    background: rgb(11 13 12 / 0.78);
   }
   .v-tri::after {
     content: '';
@@ -241,39 +235,40 @@ const counts = {
     margin-left: 3px;
     width: 0;
     height: 0;
-    border-left: 11px solid var(--sage-bright);
-    border-top: 7px solid transparent;
-    border-bottom: 7px solid transparent;
-  }
-  .v-dur {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    padding: 2px 6px;
-    background: rgb(11 13 12 / 0.82);
-    color: var(--bone);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    font-variant-numeric: tabular-nums;
+    border-left: 11px solid var(--cream);
+    border-top: 6.5px solid transparent;
+    border-bottom: 6.5px solid transparent;
   }
   .v-info {
     display: grid;
-    gap: 2px;
+    gap: 3px;
+  }
+  .v-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
   }
   .v-title {
     font-size: 14px;
     font-weight: 600;
     color: var(--bone);
-    line-height: 1.25;
+    line-height: 1.3;
     letter-spacing: -0.02em;
     transition: color 220ms;
+  }
+  .v-dur {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--bone-faint);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
   }
   .v-card:hover .v-title {
     color: var(--sage-bright);
   }
   .v-tag {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 400;
     color: var(--bone-dim);
   }
@@ -290,7 +285,6 @@ const counts = {
   }
   .v-modal::backdrop {
     background: rgb(5 7 6 / 0.86);
-    backdrop-filter: blur(8px);
   }
   .v-modal-inner {
     padding: 18px 20px 20px;

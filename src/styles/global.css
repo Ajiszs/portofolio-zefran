@@ -234,11 +234,11 @@ button {
   margin-left: -4px;
 }
 
-/* Trung Phan warm cream Polaroid frame */
+/* Clean calm Polaroid frame */
 .polaroid {
   background: var(--cream);
   padding: 8px 8px 18px 8px;
-  box-shadow: 0 22px 50px rgb(0 0 0 / 0.65);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.38);
   color: #0b0d0c;
 }
 .polaroid .p-img {
@@ -271,26 +271,15 @@ button {
   font-weight: 600;
 }
 
-/* Software stack pills */
-.sw-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+/* Clean inline metadata list (replaces boxed pills) */
+.tool-line {
+  font-size: 12.5px;
+  color: var(--bone-dim);
+  line-height: 1.6;
 }
-.sw-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border: 1px solid var(--line);
-  background: var(--obsidian-2);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+.tool-line strong {
   color: var(--cream);
-}
-.sw-dot {
-  display: none;
+  font-weight: 600;
 }
 
 .h-xl {
