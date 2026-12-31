@@ -42,7 +42,7 @@ const person = {
   url: new URL('/', Astro.site).href,
   jobTitle: 'Photographer and videographer',
   description: site.positioning,
-  ...(isPlaceholder(site.instagram.handle) ? {} : { sameAs: [site.instagram.url] }),
+  sameAs: [site.instagram.url, site.tiktok.url],
 };
 const ld = [person, ...jsonLd];
 ---

@@ -18,8 +18,12 @@ export const site = {
     url: 'https://wa.me/6282316304277',
   },
   instagram: {
-    handle: '+62 823-1630-4277',
-    url: 'https://wa.me/6282316304277',
+    handle: '@ajiiszzz',
+    url: 'https://www.instagram.com/ajiiszzz/',
+  },
+  tiktok: {
+    handle: '@ajis.z',
+    url: 'https://www.tiktok.com/@ajis.z',
   },
   location: 'Depok, Jawa Barat',
   locationEn: 'Depok, West Java',
