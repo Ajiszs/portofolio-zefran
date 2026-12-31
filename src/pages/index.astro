@@ -1,13 +1,14 @@
 ---
 import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import VideoPlayer from '../components/VideoPlayer.astro';
 import VideoArchive from '../components/VideoArchive.astro';
 import { site, experiences, exportedVideos } from '../data/site';
 import { getProjects, isFilm } from '../lib/projects';
 
-import heroPhoto from '../assets/about/hero-zefran.jpg';
+import heroPoster from '../assets/projects/lain-waktu/lain-waktu-01.jpg';
 import portraitPhoto from '../assets/about/portrait.jpg';
 import showreelPoster from '../assets/projects/showreel-2026/showreel-cover.jpg';
 
@@ -20,8 +21,9 @@ const otherFilms = projects
   .slice(0, 6);
 const photoWork = projects.filter((p) => !isFilm(p)).slice(0, 4);
 
-const wide = await getImage({ src: heroPhoto, widths: [900, 1400, 1920], format: 'webp', quality: 86 });
-const polaroidImg = await getImage({ src: portraitPhoto, widths: [320, 560], format: 'webp', quality: 88 });
+const heroPosterOpt = await getImage({ src: heroPoster, widths: [1280, 1920], format: 'webp', quality: 84 });
+const portraitOpt = await getImage({ src: portraitPhoto, widths: [480, 720], format: 'webp', quality: 88 });
+const showreelPosterOpt = await getImage({ src: showreelPoster, widths: [900, 1400], format: 'webp', quality: 86 });
 
 const reelSlugs = [
   { slug: 'exercise-ftui', poster: '/video/reels/reel_exercise.jpg', sub: 'Campus · Natural Light' },
@@ -37,126 +39,99 @@ const verticalReels = reelSlugs
   })
   .filter((x): x is NonNullable<typeof x> => x !== null);
 
-const highlights = [
-  { num: '01', name: 'Short Films', sub: 'Lain Waktu · Creation of Mind', href: '#short-films', thumb: '/video/thumbs/lain-waktu.jpg' },
-  { num: '02', name: 'Lighting', sub: 'RTC Horror · You Visual Study', href: '#short-films', thumb: '/video/thumbs/rtc-short-horror.jpg' },
-  { num: '03', name: 'Reels 9:16', sub: '4 Vertical Short-Form Edits', href: '#reels-916', thumb: '/video/reels/reel_exercise.jpg' },
-  { num: '04', name: 'Brand & BTS', sub: 'Qawees Studio · 60fps', href: '#all-videos', thumb: '/video/thumbs/qawees-cover.jpg' },
-  { num: '05', name: 'Event & Motion', sub: 'Lemhannas · KANPROD 4K · AE', href: '#all-videos', thumb: '/video/thumbs/kanprod-intro.jpg' },
-  { num: '06', name: 'Photography', sub: 'Studio · Westside · Automotive', href: '#photography', thumb: '/video/thumbs/photo-highlight.jpg' },
+const realTeams = [
+  { name: 'RTC UI', href: '/work/makara-verse/' },
+  { name: 'LSIT FTUI', href: '/work/lain-waktu/' },
+  { name: 'KANPROD DTE', href: '/work/creation-of-mind/' },
+  { name: 'UI Racing Team', href: '/about/' },
+  { name: 'Lemhannas RI', href: '/work/lemhannas-ppnk-75/' },
+  { name: 'Qawees', href: '/work/qawees-studio/' },
 ];
 
-const pad2 = (n: number) => String(n).padStart(2, '0');
+const expLinks: Record<number, string> = {
+  0: '/work/makara-verse/',
+  1: '/work/lain-waktu/',
+  2: '/work/creation-of-mind/',
+  5: '/work/',
+};
 ---
 
 <BaseLayout>
-  <!-- ============ SEAMLESS EDITORIAL COVER HERO ============ -->
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="cover-head">
-      <div class="cover-left">
-        <h1 id="hero-title" class="display-black cover-word">
-          PORTFOLIO<span class="mark">.</span>
-        </h1>
-      </div>
+  <!-- ============ 1. FULL-BLEED CINEMA HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-backdrop" aria-hidden="true">
+      <img
+        class="hero-still"
+        src={heroPosterOpt.src}
+        srcset={heroPosterOpt.srcSet.attribute}
+        sizes="100vw"
+        alt=""
+        width={heroPoster.width}
+        height={heroPoster.height}
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <video
+        id="hero-ambient"
+        class="hero-video"
+        src="/video/showreel-2026.mp4#t=6"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+      ></video>
+      <div class="hero-scrim"></div>
+    </div>
 
-      <div class="cover-copy">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Videographer · Film Editor · Photographer</p>
+        <h1 id="hero-title" class="display hero-title">
+          Zefran Azis.<br /><em>Visual stories in light &amp; rhythm.</em>
+        </h1>
         <p class="hero-intro">
-          Computer Engineering student at Universitas Indonesia. A personal archive of the videos, short films, edits, and photos I’ve made along the way — feel free to look around.
+          Computer Engineering student at Universitas Indonesia. A personal archive of the videos, short films, edits, and photos I’ve made along the way, feel free to look around.
         </p>
+
         <div class="hero-actions">
-          <a href="#showreel" class="btn-primary meta">
-            Watch Showreel <span class="arrow" aria-hidden="true">↓</span>
+          <button
+            type="button"
+            class="btn-solid"
+            data-open-video
+            data-src="/video/showreel-2026.mp4"
+            data-poster={showreelPosterOpt.src}
+            data-title="Editing Showreel (2026)"
+            data-note="Kompilasi 1 menit 33 detik: film pendek (Lain Waktu & Creation of Mind, Creation of Mine), eksperimen pencahayaan, visual kampus, brand BTS, dokumentasi acara, motion graphics, dan fotografi."
+            data-meta="01:33 · 24fps · 16:9"
+          >
+            Watch Showreel <span aria-hidden="true">▶</span>
+          </button>
+          <a href="#selected-work" class="btn-ghost">
+            Selected Work <span class="arrow" aria-hidden="true">↓</span>
           </a>
-          <a href="/overview/" class="link meta hero-secondary">
+          <a href="/overview/" class="link hero-text-link">
             Overview <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#all-videos" class="link meta hero-secondary">
-            19 Video Archive <span class="arrow" aria-hidden="true">→</span>
-          </a>
         </div>
       </div>
 
-      <div class="cover-vert" aria-hidden="true">VIDEO &amp; EDITING</div>
-    </div>
-
-    <div class="cover-stage">
-      <a href="#showreel" class="cover-wide" aria-label="Watch Editing Showreel">
-        <img
-          src={wide.src}
-          srcset={wide.srcSet.attribute}
-          sizes="(max-width: 760px) 100vw, 1328px"
-          alt="Zefran Azis outdoor portrait"
-          fetchpriority="high"
-          decoding="async"
-          width={heroPhoto.width}
-          height={heroPhoto.height}
-        />
-      </a>
-
-      <a href="/about/" class="polaroid cover-polaroid" aria-label="About Zefran Azis">
-        <div class="p-img">
-          <img
-            src={polaroidImg.src}
-            srcset={polaroidImg.srcSet.attribute}
-            sizes="165px"
-            alt="Zefran Azis studio portrait"
-            width={portraitPhoto.width}
-            height={portraitPhoto.height}
-            decoding="async"
-          />
-        </div>
-        <div class="p-cap">
-          <span>Zefran Azis</span>
-          <span>DEPOK, ID</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ============ PORTFOLIO HIGHLIGHTS INDEX (BORDERLESS, CALM) ============ -->
-  <section class="highlights wrap" aria-labelledby="hi-title">
-    <div class="hi-head">
-      <h2 id="hi-title" class="display-black hi-title">
-        PORTFOLIO <span class="accent">HIGHLIGHTS</span>
-      </h2>
-      <span class="meta hi-range">01 / 06</span>
-    </div>
-
-    <div class="hi-grid">
-      {
-        highlights.map((h) => (
-          <a href={h.href} class="hi-card">
-            <div class="hi-top">
-              <span class="hi-name">{h.name}</span>
-              <span class="hi-num">{h.num}</span>
-            </div>
-            <div class="hi-img">
-              <img src={h.thumb} alt={h.name} loading="lazy" decoding="async" />
-            </div>
-            <span class="hi-sub">{h.sub}</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- ============ 01 · EDITING SHOWREEL ============ -->
-  <section id="showreel" class="section border-top" aria-labelledby="reel-title">
-    <div class="wrap">
-      <div class="sec-bar">
-        <div class="sec-left">
-          <span class="meta num">(01)</span>
-          <h2 id="reel-title" class="display h-lg">Editing Showreel</h2>
-        </div>
-        <div class="sec-right">
-          <span class="meta">01:33 · 24fps</span>
-          <a href="/work/showreel-2026/" class="link meta">
-            Details <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+      <div class="hero-credits">
+        <span class="hc-label">Projects &amp; teams</span>
+        <ul class="hc-list">
+          {realTeams.map((t) => (
+            <li><a href={t.href}>{t.name}</a></li>
+          ))}
+        </ul>
       </div>
+    </div>
+  </section>
 
-      <div class="reel-box" data-reveal>
+  <!-- ============ 2. FEATURED SHOWREEL (ASYMMETRIC BAND) ============ -->
+  <section id="showreel" class="section surface" aria-labelledby="reel-title">
+    <div class="wrap reel-split">
+      <div class="reel-player" data-reveal>
         <VideoPlayer
           provider="file"
           id="/video/showreel-2026.mp4"
@@ -165,22 +140,36 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
           poster={showreelPoster}
         />
       </div>
+
+      <div class="reel-copy" data-reveal style="--delay:80ms">
+        <p class="eyebrow">Featured Reel · 01:33 · 24fps</p>
+        <h2 id="reel-title" class="display h-lg">Editing <em>Showreel</em></h2>
+        <p class="reel-desc">
+          A 93-second look across narrative short films, single-softbox lighting studies, campus visuals, brand behind-the-scenes, institutional event coverage, and motion graphics.
+        </p>
+        <div class="reel-links">
+          <a href="/work/showreel-2026/" class="link">
+            Showreel breakdown <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#all-videos" class="link">
+            All 19 videos <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 02 · SHORT FILMS & SELECTED WORK ============ -->
-  <section id="short-films" class="section border-top" aria-labelledby="films-title">
+  <!-- ============ 3. SELECTED PROJECTS (LARGE CINEMA CARDS) ============ -->
+  <section id="selected-work" class="section" aria-labelledby="films-title">
     <div class="wrap">
-      <div class="sec-bar">
-        <div class="sec-left">
-          <span class="meta num">(02)</span>
-          <h2 id="films-title" class="display h-lg">Short Films &amp; Selected Work</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Selected Work</p>
+          <h2 id="films-title" class="display h-lg">Short Films &amp; <em>Featured Projects</em></h2>
         </div>
-        <div class="sec-right">
-          <a href="/work/?filter=film" class="link meta">
-            All projects <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a href="/work/" class="link meta-link">
+          All projects <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div class="featured-stack">
@@ -190,17 +179,15 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ============ 03 · VERTICAL REELS 9:16 (CLEAN DURATION BELOW THUMB) ============ -->
-  <section id="reels-916" class="section border-top" aria-labelledby="reels-title">
+  <!-- ============ 4. VERTICAL REELS 9:16 ============ -->
+  <section id="reels-916" class="section surface" aria-labelledby="reels-title">
     <div class="wrap">
-      <div class="sec-bar">
-        <div class="sec-left">
-          <span class="meta num">(03)</span>
-          <h2 id="reels-title" class="display h-lg">Vertical Reels 9:16</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Short-Form · 9:16</p>
+          <h2 id="reels-title" class="display h-lg">Vertical <em>Reels</em></h2>
         </div>
-        <div class="sec-right">
-          <span class="meta">4 vertical edits · click to play</span>
-        </div>
+        <span class="meta">4 vertical edits · click to play</span>
       </div>
 
       <div class="reels-4" data-reveal>
@@ -232,85 +219,119 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     </div>
   </section>
 
-  <!-- ============ 04 · FULL VIDEO ARCHIVE (19 SORTED VIDEOS) ============ -->
-  <section id="all-videos" class="section border-top" aria-labelledby="varch-title">
+  <!-- ============ 5. COMPLETE VIDEO ARCHIVE (19 SORTED VIDEOS) ============ -->
+  <section id="all-videos" class="section" aria-labelledby="varch-title">
     <div class="wrap">
-      <div class="sec-bar">
-        <div class="sec-left">
-          <span class="meta num">(04)</span>
-          <h2 id="varch-title" class="display h-lg">Full Video Archive</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Archive</p>
+          <h2 id="varch-title" class="display h-lg">All <em>19 Videos</em></h2>
         </div>
-        <div class="sec-right">
-          <span class="meta">19 videos · click to play</span>
-        </div>
+        <a href="/overview/" class="link meta-link">
+          One-page overview <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <VideoArchive />
     </div>
   </section>
 
-  <!-- ============ 05 · PHOTOGRAPHY ARCHIVE ============ -->
-  <section id="photography" class="section border-top" aria-labelledby="photo-title">
+  <!-- ============ 6. PHOTOGRAPHY HIGHLIGHTS ============ -->
+  <section id="photography" class="section surface" aria-labelledby="photo-title">
     <div class="wrap">
-      <div class="sec-bar">
-        <div class="sec-left">
-          <span class="meta num">(05)</span>
-          <h2 id="photo-title" class="display h-lg">Photography Archive</h2>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Still Photography</p>
+          <h2 id="photo-title" class="display h-lg">Selected <em>Stills</em></h2>
         </div>
-        <div class="sec-right">
-          <span class="meta hide-sm">Sony α6400 · 35mm Meike</span>
-          <a href="/work/?filter=photography" class="link meta">
-            All photos <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
+        <a href="/work/?filter=photography" class="link meta-link">
+          All photography <span class="arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
-      <ProjectGrid projects={photoWork} numbers={numbers} cols={4} />
+      <div class="stills-grid" data-reveal>
+        {
+          photoWork.map((p) => (
+            <a href={`/work/${p.id}/`} class="still-card">
+              <div class="still-img">
+                {p.data.cover && (
+                  <Photo
+                    src={p.data.cover}
+                    alt={p.data.coverAlt}
+                    ratio="4 / 5"
+                    focus="center 24%"
+                    sizes="(max-width: 760px) 50vw, 24vw"
+                  />
+                )}
+              </div>
+              <div class="still-top">
+                <span class="still-title">{p.data.title}</span>
+                <span class="still-yr">{p.data.year}</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <!-- ============ 06 · EXPERIENCE & CONTACT (SEAMLESS, NO WIDGET BOXES) ============ -->
-  <section class="section exp-contact" aria-labelledby="exp-title">
-    <div class="wrap ec-grid">
-      <div class="ec-left" data-reveal>
-        <div class="sec-bar compact-bar">
-          <div class="sec-left">
-            <span class="meta num">(06)</span>
-            <h2 id="exp-title" class="display h-md">Creative Experience</h2>
+  <!-- ============ 7. BRIEF ABOUT, EXPERIENCE & DIRECT CONTACT ============ -->
+  <section class="section" aria-labelledby="about-home-title">
+    <div class="wrap closing-grid">
+      <div class="about-mini" data-reveal>
+        <div class="about-top">
+          <div class="about-portrait">
+            <img
+              src={portraitOpt.src}
+              srcset={portraitOpt.srcSet.attribute}
+              sizes="180px"
+              alt="Zefran Azis"
+              width={portraitPhoto.width}
+              height={portraitPhoto.height}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
-          <a href="/about/" class="link meta">
-            About <span class="arrow" aria-hidden="true">→</span>
-          </a>
+          <div class="about-text">
+            <p class="eyebrow">About</p>
+            <h2 id="about-home-title" class="display h-md">Hi, I’m <em>Zefran.</em></h2>
+            <p class="about-bio">
+              Computer Engineering student at Universitas Indonesia (Class of 2025) based in Depok. Active in videography, lighting, editing, and photography since 2020.
+            </p>
+            <div class="about-acts">
+              <a href="/about/" class="link">Full About <span class="arrow" aria-hidden="true">→</span></a>
+              <a href="/overview/" class="link">Overview <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
 
         <ul class="exp-list">
           {
-            experiences.map((item, idx) => (
-              <li class="exp-row">
-                <span class="exp-idx">({pad2(idx + 1)})</span>
-                <span class="exp-role">{item.roleEn}</span>
-                <span class="exp-org">{item.orgEn}</span>
-              </li>
-            ))
+            experiences.map((item, idx) => {
+              const href = expLinks[idx];
+              return (
+                <li class="exp-row">
+                  {href ? (
+                    <a href={href} class="exp-role exp-link">
+                      {item.roleEn} <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                  ) : (
+                    <span class="exp-role">{item.roleEn}</span>
+                  )}
+                  <span class="exp-org">{item.orgEn}</span>
+                </li>
+              );
+            })
           }
         </ul>
-
-        <div class="ec-tools">
-          <p class="tool-line"><strong>Tools:</strong> DaVinci Resolve Studio · After Effects · Premiere Pro · Lightroom</p>
-          <p class="tool-line"><strong>Gear:</strong> Sony α6400 · Kit Lens · 35mm Meike</p>
-        </div>
       </div>
 
-      <div class="ec-right" data-reveal style="--delay:80ms">
-        <div class="ec-cta-col">
-          <p class="meta">Contact</p>
-          <h2 class="display-black contact-title">
-            LET'S WORK<br /><span class="accent">TOGETHER.</span>
-          </h2>
-          <p class="contact-sub">
-            Open for collaborations, freelance shoots, short film editing, and creative projects around Depok &amp; Jakarta.
-          </p>
-        </div>
+      <div class="contact-mini" data-reveal style="--delay:80ms">
+        <p class="eyebrow">Contact</p>
+        <h2 class="display h-lg contact-title">Let’s work <em>together.</em></h2>
+        <p class="contact-sub">
+          Available for collaborations, freelance shoots, short film editing, photography, and event coverage around Depok &amp; Jakarta.
+        </p>
 
         <ul class="channels">
           <li>
@@ -328,251 +349,228 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
             </a>
           </li>
         </ul>
+
+        <p class="gear-note">
+          Sony α6400 · Kit Lens · 35mm Meike · DaVinci Resolve Studio · After Effects · Premiere Pro · Lightroom
+        </p>
       </div>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  const ambient = document.getElementById('hero-ambient') as HTMLVideoElement | null;
+  if (ambient) {
+    const START = 6;
+    const END = 84;
+    const jumpToFootage = () => {
+      if (ambient.currentTime < START - 0.5 || ambient.currentTime > END) {
+        try { ambient.currentTime = START; } catch {}
+      }
+    };
+    ambient.addEventListener('loadedmetadata', jumpToFootage);
+    ambient.addEventListener('timeupdate', () => {
+      if (ambient.currentTime >= END || ambient.currentTime < START - 1) {
+        ambient.currentTime = START;
+      } else if (!ambient.paused && ambient.currentTime >= START && !ambient.classList.contains('is-ready')) {
+        ambient.classList.add('is-ready');
+      }
+    });
+    if (ambient.readyState >= 1) jumpToFootage();
+  }
+</script>
+
 <style>
-  .border-top {
-    border-top: 1px solid var(--line);
-  }
-
-  /* ---------- Seamless Cover Hero ---------- */
+  /* ---------- 1. Full-Bleed Cinema Hero ---------- */
   .hero {
-    padding-block: clamp(24px, 3vw, 40px);
-    display: grid;
-    gap: 20px;
-    background: transparent;
-    border: 0;
+    position: relative;
+    min-height: min(86svh, 800px);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--obsidian);
   }
-
-  .cover-head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 16px clamp(24px, 3.2vw, 52px);
-    align-items: end;
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
   }
-  .cover-word {
-    font-size: clamp(46px, 6.4vw, 96px);
-    line-height: 0.88;
-    letter-spacing: -0.055em;
+  .hero-still,
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 62% 38%;
   }
-  .cover-copy {
+  .hero-still {
+    opacity: 0.62;
+  }
+  .hero-video {
+    opacity: 0;
+    transition: opacity 700ms var(--ease);
+  }
+  .hero-video.is-ready {
+    opacity: 0.6;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(96deg, rgb(9 11 10 / 0.96) 16%, rgb(9 11 10 / 0.78) 46%, rgb(9 11 10 / 0.22) 82%, rgb(9 11 10 / 0.34) 100%),
+      linear-gradient(180deg, rgb(9 11 10 / 0.42) 0%, transparent 28%, rgb(9 11 10 / 0.88) 88%, var(--obsidian) 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(56px, 8vw, 110px);
+    padding-bottom: clamp(28px, 3.6vw, 44px);
+    gap: clamp(44px, 6vw, 80px);
+  }
+  .hero-copy {
+    max-width: 680px;
     display: grid;
-    gap: 14px;
-    align-self: center;
-    max-width: 46ch;
-    padding-bottom: 4px;
+    gap: 18px;
+  }
+  .hero-title {
+    font-size: clamp(48px, 6.8vw, 94px);
+    line-height: 0.96;
   }
   .hero-intro {
     color: var(--bone-dim);
-    font-size: 14.5px;
-    line-height: 1.65;
+    font-size: 15.5px;
+    line-height: 1.68;
+    max-width: 48ch;
     text-align: left;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px 22px;
+    gap: 12px 18px;
+    margin-top: 6px;
   }
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    background: var(--sage);
-    color: var(--obsidian);
-    font-weight: 700;
-    transition: background-color 220ms;
-  }
-  .btn-primary:hover {
-    background: var(--sage-bright);
-  }
-  .hero-secondary {
-    color: var(--bone);
-  }
-  .cover-vert {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-size: 8.5px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    color: var(--bone-faint);
-    align-self: stretch;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-  }
-
-  .cover-stage {
-    position: relative;
-    margin-top: 4px;
-  }
-  .cover-wide {
-    display: block;
-    overflow: hidden;
-    height: clamp(270px, 34vw, 430px);
-    background: var(--obsidian-2);
-  }
-  .cover-wide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 23%;
-    transition: transform 900ms var(--ease);
-  }
-  .cover-wide:hover img {
-    transform: scale(1.02);
-  }
-  .cover-polaroid {
-    position: absolute;
-    left: clamp(16px, 2.6vw, 34px);
-    top: clamp(14px, 2vw, 24px);
-    width: clamp(132px, 12.5vw, 174px);
-    transform: rotate(-3deg);
-    z-index: 4;
-    transition: transform 420ms var(--ease);
-  }
-  .cover-polaroid:hover {
-    transform: rotate(-0.5deg) translateY(-3px);
-  }
-
-  /* ---------- Calm Borderless Highlights Strip ---------- */
-  .highlights {
-    padding-block: 14px clamp(32px, 3.8vw, 48px);
-  }
-  .hi-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 18px;
-    margin-bottom: 18px;
-  }
-  .hi-title {
-    font-size: clamp(18px, 2vw, 26px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .hi-title .accent {
-    color: var(--sage);
-  }
-  .hi-range {
-    color: var(--bone-faint);
-  }
-  .hi-grid {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .hi-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: opacity 220ms;
-  }
-  .hi-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 6px;
-  }
-  .hi-name {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+  .hero-text-link {
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--cream);
+    margin-left: 6px;
+  }
+
+  .hero-credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .hc-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+  }
+  .hc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+  }
+  .hc-list a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--bone-dim);
     transition: color 200ms;
   }
-  .hi-card:hover .hi-name {
-    color: var(--sage-bright);
-  }
-  .hi-num {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--sage);
-    font-variant-numeric: tabular-nums;
-  }
-  .hi-img {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: var(--obsidian-2);
-  }
-  .hi-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 22%;
-    transition: transform 600ms var(--ease);
-  }
-  .hi-card:hover .hi-img img {
-    transform: scale(1.04);
-  }
-  .hi-sub {
-    font-size: 11px;
-    color: var(--bone-dim);
-    line-height: 1.35;
+  .hc-list a:hover {
+    color: var(--cream);
   }
 
-  /* ---------- Tight Section Bar ---------- */
-  .sec-bar {
+  /* ---------- 2. Featured Reel Split ---------- */
+  .reel-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
+    gap: 28px clamp(28px, 4.5vw, 64px);
+    align-items: center;
+  }
+  .reel-player :global(.player) {
+    border-radius: var(--radius);
+  }
+  .reel-copy {
+    display: grid;
+    gap: 14px;
+  }
+  .reel-desc {
+    color: var(--bone-dim);
+    font-size: 14.5px;
+    line-height: 1.68;
+    max-width: 44ch;
+  }
+  .reel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ---------- Section Header ---------- */
+  .sec-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 10px 24px;
-    margin-bottom: clamp(18px, 2.2vw, 26px);
+    align-items: flex-end;
+    gap: 12px 24px;
+    margin-bottom: clamp(24px, 3vw, 40px);
   }
-  .sec-left {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
+  .sec-head h2 {
+    margin-top: 6px;
   }
-  .sec-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .sec-right .link {
-    color: var(--bone);
+  .meta-link {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  /* ---------- Showreel & Selected ---------- */
-  .reel-box {
-    max-width: 1120px;
-  }
+  /* ---------- 3. Selected Projects ---------- */
   .featured-stack {
     display: grid;
-    gap: 24px;
+    gap: clamp(28px, 3.2vw, 40px);
   }
 
-  /* ---------- 4-Column Vertical Reels 9:16 (Clean Metadata Below) ---------- */
+  /* ---------- 4. Vertical Reels 9:16 ---------- */
   .reels-4 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 22px;
   }
   .reel-col {
     display: flex;
     flex-direction: column;
     text-align: left;
-    gap: 8px;
+    gap: 9px;
   }
   .reel-frame {
     position: relative;
     display: block;
     aspect-ratio: 9 / 16;
-    background: var(--obsidian-2);
+    background: var(--obsidian);
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .reel-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 700ms var(--ease), opacity 300ms;
+    transition: transform 700ms var(--ease), opacity 280ms;
   }
   .reel-col:hover .reel-frame img {
     transform: scale(1.03);
@@ -584,7 +582,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     display: grid;
     place-items: center;
     opacity: 0;
-    background: rgb(11 13 12 / 0.32);
+    background: rgb(9 11 10 / 0.34);
     transition: opacity 220ms var(--ease);
   }
   .reel-col:hover .reel-play,
@@ -592,12 +590,12 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     opacity: 1;
   }
   .reel-tri {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: rgb(11 13 12 / 0.78);
+    background: rgb(9 11 10 / 0.8);
   }
   .reel-tri::after {
     content: '';
@@ -616,16 +614,14 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     gap: 10px;
   }
   .reel-title {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--cream);
     line-height: 1.3;
-    letter-spacing: -0.015em;
-    transition: color 220ms;
+    transition: color 200ms;
   }
   .reel-dur {
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 11.5px;
     color: var(--bone-faint);
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
@@ -634,144 +630,201 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     color: var(--sage-bright);
   }
   .reel-sub {
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--bone-dim);
-    margin-top: -4px;
+    margin-top: -5px;
   }
 
-  /* ---------- Experience & Contact Band (Seamless) ---------- */
-  .exp-contact {
-    border-top: 1px solid var(--line);
-  }
-  .ec-grid {
+  /* ---------- 6. Photography Stills ---------- */
+  .stills-grid {
     display: grid;
-    grid-template-columns: 1.22fr 0.88fr;
-    gap: 36px 56px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .still-card {
+    display: grid;
+    gap: 10px;
+  }
+  .still-img {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--obsidian);
+  }
+  .still-img :global(img) {
+    transition: transform 750ms var(--ease);
+  }
+  .still-card:hover .still-img :global(img) {
+    transform: scale(1.03);
+  }
+  .still-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .still-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--cream);
+    transition: color 200ms;
+  }
+  .still-card:hover .still-title {
+    color: var(--sage-bright);
+  }
+  .still-yr {
+    font-size: 12px;
+    color: var(--bone-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 7. Brief About & Contact ---------- */
+  .closing-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 44px clamp(36px, 5vw, 80px);
     align-items: start;
   }
-  .compact-bar {
-    margin-bottom: 14px;
+  .about-mini {
+    display: grid;
+    gap: 28px;
   }
+  .about-top {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .about-portrait {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--obsidian-2);
+    aspect-ratio: 4 / 5;
+  }
+  .about-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .about-text {
+    display: grid;
+    gap: 10px;
+  }
+  .about-bio {
+    color: var(--bone-dim);
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+  .about-acts {
+    display: flex;
+    gap: 22px;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
   .exp-list {
     border-top: 1px solid var(--line);
   }
   .exp-row {
     display: grid;
-    grid-template-columns: 38px minmax(145px, 31%) 1fr;
-    gap: 4px 12px;
-    padding-block: 10px;
+    grid-template-columns: minmax(150px, 38%) 1fr;
+    gap: 4px 16px;
+    padding-block: 11px;
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
-  .exp-idx {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--sage);
-    font-variant-numeric: tabular-nums;
-  }
   .exp-role {
+    font-size: 13.5px;
     font-weight: 600;
-    font-size: 13px;
-    color: var(--bone);
+    color: var(--cream);
+  }
+  .exp-link {
+    transition: color 200ms;
+  }
+  .exp-link:hover {
+    color: var(--sage-bright);
   }
   .exp-org {
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--bone-dim);
-  }
-  .ec-tools {
-    margin-top: 18px;
-    display: grid;
-    gap: 4px;
   }
 
-  .ec-right {
+  .contact-mini {
     display: grid;
-    gap: 20px;
-  }
-  .ec-cta-col {
-    display: grid;
-    gap: 10px;
-  }
-  .contact-title {
-    font-size: clamp(28px, 3.2vw, 44px);
-    line-height: 0.94;
-    letter-spacing: -0.045em;
-  }
-  .contact-title .accent {
-    color: var(--sage);
+    gap: 14px;
   }
   .contact-sub {
-    font-size: 14px;
     color: var(--bone-dim);
-    line-height: 1.6;
+    font-size: 14.5px;
+    line-height: 1.62;
     max-width: 42ch;
-    text-align: left;
   }
   .channels {
     display: grid;
-    gap: 12px;
+    gap: 14px;
+    margin-top: 8px;
   }
   .channels li {
     display: grid;
-    gap: 3px;
+    gap: 4px;
     border-top: 1px solid var(--line);
-    padding-top: 10px;
+    padding-top: 12px;
   }
   .channel {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 10px;
-    font-weight: 700;
-    font-size: 16px;
+    font-weight: 600;
+    font-size: 17px;
     letter-spacing: -0.02em;
-    transition: color 220ms;
+    color: var(--cream);
+    transition: color 200ms;
     overflow-wrap: anywhere;
   }
   .channel:hover {
     color: var(--sage-bright);
   }
+  .gear-note {
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--bone-faint);
+    line-height: 1.6;
+  }
 
-  @media (max-width: 1080px) {
-    .cover-head {
+  @media (max-width: 1020px) {
+    .reel-split,
+    .closing-grid {
       grid-template-columns: 1fr;
     }
-    .cover-vert {
-      display: none;
-    }
-    .hi-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .reels-4 {
+    .reels-4,
+    .stills-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .ec-grid {
-      grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 720px) {
-    .cover-polaroid {
-      width: 112px;
-      left: 10px;
-      top: 10px;
-      padding: 5px 5px 12px;
+  @media (max-width: 640px) {
+    .hero {
+      min-height: 78svh;
     }
-    .cover-polaroid .p-cap {
-      font-size: 6.8px;
-      letter-spacing: 0.04em;
+    .hero-scrim {
+      background:
+        linear-gradient(180deg, rgb(9 11 10 / 0.55) 0%, rgb(9 11 10 / 0.8) 55%, var(--obsidian) 100%);
     }
-    .hi-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .about-top {
+      grid-template-columns: 1fr;
+    }
+    .about-portrait {
+      max-width: 200px;
     }
     .exp-row {
-      grid-template-columns: 36px 1fr;
+      grid-template-columns: 1fr;
     }
-    .exp-org {
-      grid-column: 2;
-    }
-    .hide-sm {
-      display: none;
+    .hero-text-link {
+      margin-left: 0;
     }
   }
 </style>

@@ -1,43 +1,71 @@
 ---
-import { site } from '../data/site';
+import { site, nav } from '../data/site';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap foot-bar">
-    <p class="meta">© {year} {site.name} · Universitas Indonesia</p>
-    <ul class="meta socials" aria-label="Links">
-      <li><a class="link" href={`mailto:${site.email}`}>Email</a></li>
-      <li><a class="link" href={site.whatsapp.url} rel="me noopener" target="_blank">WhatsApp</a></li>
+    <div class="foot-left">
+      <a href="/" class="foot-brand">{site.name}</a>
+      <span class="foot-copy">© {year} · Depok, Indonesia</span>
+    </div>
+
+    <ul class="foot-nav" aria-label="Footer navigation">
+      {nav.map((item) => (
+        <li><a href={item.href}>{item.labelEn}</a></li>
+      ))}
     </ul>
-    <a href="#top" class="meta link back">
-      Back to top <span class="arrow up" aria-hidden="true">↑</span>
-    </a>
+
+    <div class="foot-right">
+      <a href={`mailto:${site.email}`}>Email</a>
+      <a href={site.whatsapp.url} rel="me noopener" target="_blank">WhatsApp</a>
+      <a href="#top" class="back">Top ↑</a>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
     border-top: 1px solid var(--line);
-    padding-block: 22px;
+    padding-block: 28px;
+    background: var(--obsidian);
   }
   .foot-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px 24px;
+    gap: 16px 28px;
   }
-  .socials {
+  .foot-left {
     display: flex;
-    gap: 24px;
+    align-items: baseline;
+    gap: 14px;
   }
-  .socials a,
+  .foot-brand {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--cream);
+  }
+  .foot-copy {
+    font-size: 12px;
+    color: var(--bone-faint);
+  }
+  .foot-nav,
+  .foot-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bone-dim);
+  }
+  .foot-nav a:hover,
+  .foot-right a:hover {
+    color: var(--sage-bright);
+  }
   .back {
-    color: var(--bone);
-  }
-  .back:hover .up {
-    transform: translateY(-2px);
+    color: var(--cream);
   }
 </style>

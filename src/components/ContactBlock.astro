@@ -6,22 +6,19 @@ interface Props {
   number?: string;
 }
 
-const { headingLevel = 'h2', number } = Astro.props;
+const { headingLevel = 'h2' } = Astro.props;
 const Heading = headingLevel;
 ---
 
 <section class="contact wrap" aria-labelledby="contact-heading">
   <div class="contact-grid">
     <div class="contact-left" data-reveal>
-      <p class="meta label">
-        {number && <span class="num">{number}</span>}
-        Contact
-      </p>
-      <Heading id="contact-heading" class="display-black headline">
-        LET'S WORK<br /><span class="accent">TOGETHER.</span>
+      <p class="eyebrow">Contact</p>
+      <Heading id="contact-heading" class="display h-xl headline">
+        Let’s work <em>together.</em>
       </Heading>
       <p class="invite">
-        Open for collaborations, freelance shoots, short film editing, photography, and event coverage around Depok &amp; Jakarta.
+        Available for collaborations, freelance shoots, short film editing, photography, and event coverage around Depok &amp; Jakarta.
       </p>
     </div>
 
@@ -56,25 +53,13 @@ const Heading = headingLevel;
   }
   .contact-left {
     display: grid;
-    gap: 12px;
-  }
-  .label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .headline {
-    font-size: clamp(34px, 4.4vw, 60px);
-    line-height: 0.94;
-  }
-  .headline .accent {
-    color: var(--sage);
+    gap: 14px;
   }
   .invite {
     color: var(--bone-dim);
     max-width: 48ch;
-    font-size: 14.5px;
-    text-align: left;
+    font-size: 15px;
+    line-height: 1.65;
   }
   .channels {
     display: grid;
@@ -91,11 +76,12 @@ const Heading = headingLevel;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(18px, 1.8vw, 24px);
-    letter-spacing: -0.025em;
-    transition: color 240ms;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: clamp(17px, 1.7vw, 22px);
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    transition: color 200ms;
     overflow-wrap: anywhere;
   }
   .channel:hover {

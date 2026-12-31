@@ -22,20 +22,19 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
   description={`One-page summary of ${site.name}'s work across short films, videography, editing, lighting, motion, and photography.`}
 >
   <section class="wrap ov-head">
-    <p class="meta kicker">One-Page Summary</p>
-    <h1 class="display h-xl ov-title">Overview<span class="accent">.</span></h1>
+    <p class="eyebrow">One-Page Summary</p>
+    <h1 class="display h-xl">Work <em>Overview</em></h1>
     <p class="ov-sub">
-      A concise one-page summary of what I have built and worked on. Click any item to open its full project page.
+      A scannable directory of everything I’ve worked on across film editing, videography, lighting, motion, and photography. Select any project to open its full page.
     </p>
   </section>
 
   <section class="wrap ov-body">
-    <!-- Left Column: Roles & Capabilities -->
     <div class="ov-col">
-      <div class="ov-sec">
+      <div>
         <div class="ov-bar">
-          <h2 class="meta ov-label">Roles &amp; Organizations</h2>
-          <a href="/about/" class="link meta">Full Bio →</a>
+          <h2 class="eyebrow">Roles &amp; Teams</h2>
+          <a href="/about/" class="link meta">About →</a>
         </div>
         <ul class="ov-list">
           {
@@ -61,42 +60,35 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
         </ul>
       </div>
 
-      <div class="ov-sec">
+      <div>
         <div class="ov-bar">
-          <h2 class="meta ov-label">Gear &amp; Tools</h2>
+          <h2 class="eyebrow">Gear &amp; Contact</h2>
         </div>
         <dl class="ov-kv">
           <div>
             <dt class="meta">Camera &amp; Lenses</dt>
-            <dd>Sony α6400, kit lens, 35mm Meike</dd>
+            <dd>Sony α6400 · Kit Lens · 35mm Meike</dd>
           </div>
           <div>
             <dt class="meta">Software</dt>
-            <dd>DaVinci Resolve Studio, After Effects, Premiere Pro, Lightroom</dd>
+            <dd>DaVinci Resolve Studio · After Effects · Premiere Pro · Lightroom</dd>
           </div>
           <div>
-            <dt class="meta">Based in</dt>
-            <dd>{site.locationEn} ({site.universityEn})</dd>
+            <dt class="meta">Email</dt>
+            <dd><a href={`mailto:${site.email}`} class="link">{site.email} →</a></dd>
+          </div>
+          <div>
+            <dt class="meta">WhatsApp</dt>
+            <dd><a href={site.whatsapp.url} target="_blank" rel="me noopener" class="link">{site.whatsapp.handle} ↗</a></dd>
           </div>
         </dl>
       </div>
-
-      <div class="ov-sec">
-        <div class="ov-bar">
-          <h2 class="meta ov-label">Direct Contact</h2>
-        </div>
-        <div class="ov-contacts">
-          <a href={`mailto:${site.email}`} class="link ov-c">{site.email} →</a>
-          <a href={site.whatsapp.url} target="_blank" rel="me noopener" class="link ov-c">{site.whatsapp.handle} ↗</a>
-        </div>
-      </div>
     </div>
 
-    <!-- Right Column: Clickable Project Index -->
     <div class="ov-col">
-      <div class="ov-sec">
+      <div>
         <div class="ov-bar">
-          <h2 class="meta ov-label">Films, Video &amp; Motion ({filmProjects.length})</h2>
+          <h2 class="eyebrow">Films, Video &amp; Motion ({filmProjects.length})</h2>
           <a href="/#all-videos" class="link meta">19 Video Player →</a>
         </div>
         <ul class="ov-proj-list">
@@ -119,9 +111,9 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
         </ul>
       </div>
 
-      <div class="ov-sec">
+      <div>
         <div class="ov-bar">
-          <h2 class="meta ov-label">Photography Series ({photoProjects.length})</h2>
+          <h2 class="eyebrow">Photography Series ({photoProjects.length})</h2>
           <a href="/work/?filter=photography" class="link meta">All Stills →</a>
         </div>
         <ul class="ov-proj-list">
@@ -149,51 +141,37 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
 
 <style>
   .ov-head {
-    padding-top: clamp(24px, 3.6vw, 44px);
-    padding-bottom: clamp(20px, 2.8vw, 32px);
+    padding-top: clamp(32px, 4.5vw, 56px);
+    padding-bottom: clamp(24px, 3vw, 36px);
     border-bottom: 1px solid var(--line);
-  }
-  .kicker {
-    color: var(--sage-bright);
-    margin-bottom: 6px;
-  }
-  .ov-title {
-    letter-spacing: -0.045em;
-  }
-  .ov-title .accent {
-    color: var(--sage);
+    display: grid;
+    gap: 10px;
   }
   .ov-sub {
-    margin-top: 10px;
     color: var(--bone-dim);
     max-width: 56ch;
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.65;
-    text-align: left;
   }
 
   .ov-body {
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 36px clamp(32px, 4.5vw, 68px);
-    padding-block: clamp(28px, 3.6vw, 48px) var(--section);
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px clamp(36px, 5vw, 72px);
+    padding-block: clamp(32px, 4vw, 52px) var(--section);
     align-items: start;
   }
   .ov-col {
     display: grid;
-    gap: 34px;
+    gap: 38px;
   }
   .ov-bar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
-    padding-bottom: 10px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 2px;
-  }
-  .ov-label {
-    color: var(--sage-bright);
   }
 
   .ov-row,
@@ -201,7 +179,7 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     display: grid;
     grid-template-columns: 30px minmax(0, 1fr) auto;
     gap: 4px 12px;
-    padding-block: 10px;
+    padding-block: 11px;
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
@@ -212,13 +190,13 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     transition: background-color 180ms, padding-left 220ms var(--ease);
   }
   .ov-proj:hover {
-    background: rgb(241 239 232 / 0.03);
+    background: rgb(244 242 236 / 0.03);
     padding-left: 6px;
   }
   .ov-idx {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--sage-bright);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--sage);
     font-variant-numeric: tabular-nums;
   }
   .ov-main {
@@ -226,9 +204,9 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     gap: 2px;
   }
   .ov-name {
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 600;
-    color: var(--bone);
+    color: var(--cream);
     letter-spacing: -0.015em;
     transition: color 200ms;
   }
@@ -253,25 +231,13 @@ const pad2 = (n: number) => String(n).padStart(2, '0');
     display: grid;
     grid-template-columns: 11em 1fr;
     gap: 8px;
-    padding-block: 9px;
+    padding-block: 10px;
     border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
   .ov-kv dd {
     font-size: 13.5px;
-    color: var(--bone);
-  }
-
-  .ov-contacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 28px;
-    padding-top: 12px;
-  }
-  .ov-c {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    color: var(--cream);
   }
 
   @media (max-width: 900px) {

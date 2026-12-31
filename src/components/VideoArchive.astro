@@ -64,10 +64,10 @@ const counts = {
     <div class="v-modal-inner">
       <div class="v-modal-head">
         <div>
-          <p class="meta v-modal-meta" id="vm-meta"></p>
-          <h3 class="v-modal-title" id="vm-title"></h3>
+          <p class="eyebrow v-modal-meta" id="vm-meta"></p>
+          <h3 class="display v-modal-title" id="vm-title"></h3>
         </div>
-        <button type="button" class="v-close meta" id="vm-close" aria-label="Close">
+        <button type="button" class="v-close" id="vm-close" aria-label="Close">
           Close ✕
         </button>
       </div>
@@ -143,8 +143,8 @@ const counts = {
   .varch-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 24px;
-    margin-bottom: 22px;
+    gap: 8px 26px;
+    margin-bottom: 26px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--line);
   }
@@ -152,10 +152,10 @@ const counts = {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding-block: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    padding-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--bone-dim);
     border-bottom: 1.5px solid transparent;
@@ -163,13 +163,13 @@ const counts = {
   }
   .v-tab:hover,
   .v-tab[aria-pressed='true'] {
-    color: var(--bone);
+    color: var(--cream);
   }
   .v-tab[aria-pressed='true'] {
     border-bottom-color: var(--sage-bright);
   }
   .v-cnt {
-    font-size: 10px;
+    font-size: 10.5px;
     color: var(--bone-faint);
   }
   .v-tab[aria-pressed='true'] .v-cnt {
@@ -179,13 +179,13 @@ const counts = {
   .varch-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px 18px;
+    gap: 28px 22px;
   }
   .v-card {
     display: flex;
     flex-direction: column;
     text-align: left;
-    gap: 9px;
+    gap: 10px;
   }
   .v-card[hidden] {
     display: none;
@@ -195,14 +195,15 @@ const counts = {
     display: block;
     aspect-ratio: 16 / 9;
     background: var(--obsidian-2);
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .v-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 30%;
-    transition: transform 700ms var(--ease), opacity 300ms;
+    object-position: 50% 28%;
+    transition: transform 700ms var(--ease), opacity 280ms;
   }
   .v-card:hover .v-thumb img {
     transform: scale(1.03);
@@ -215,19 +216,19 @@ const counts = {
     place-items: center;
     opacity: 0;
     transition: opacity 220ms var(--ease);
-    background: rgb(11 13 12 / 0.32);
+    background: rgb(9 11 10 / 0.34);
   }
   .v-card:hover .v-play,
   .v-card:focus-visible .v-play {
     opacity: 1;
   }
   .v-tri {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: rgb(11 13 12 / 0.78);
+    background: rgb(9 11 10 / 0.8);
   }
   .v-tri::after {
     content: '';
@@ -250,12 +251,12 @@ const counts = {
     gap: 12px;
   }
   .v-title {
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 600;
-    color: var(--bone);
+    color: var(--cream);
     line-height: 1.3;
-    letter-spacing: -0.02em;
-    transition: color 220ms;
+    letter-spacing: -0.015em;
+    transition: color 200ms;
   }
   .v-dur {
     font-size: 11.5px;
@@ -268,8 +269,7 @@ const counts = {
     color: var(--sage-bright);
   }
   .v-tag {
-    font-size: 11.5px;
-    font-weight: 400;
+    font-size: 12px;
     color: var(--bone-dim);
   }
 
@@ -277,17 +277,18 @@ const counts = {
   .v-modal {
     padding: 0;
     border: 1px solid var(--line);
+    border-radius: 8px;
     background: var(--obsidian-2);
     color: var(--bone);
-    width: min(960px, 94vw);
+    width: min(980px, 94vw);
     max-height: 92vh;
     overflow: auto;
   }
   .v-modal::backdrop {
-    background: rgb(5 7 6 / 0.86);
+    background: rgb(4 6 5 / 0.88);
   }
   .v-modal-inner {
-    padding: 18px 20px 20px;
+    padding: 20px 22px 22px;
     display: grid;
     gap: 14px;
   }
@@ -298,30 +299,35 @@ const counts = {
     gap: 16px;
   }
   .v-modal-title {
-    font-size: clamp(17px, 2vw, 22px);
-    font-weight: 700;
-    letter-spacing: -0.025em;
+    font-size: clamp(24px, 2.8vw, 34px);
     margin-top: 2px;
   }
   .v-close {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--bone);
-    padding: 6px 10px;
-    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
     transition: border-color 200ms, color 200ms;
   }
   .v-close:hover {
-    border-color: var(--sage);
+    border-color: var(--sage-bright);
     color: var(--sage-bright);
   }
   .v-modal-stage {
     background: #000;
+    border-radius: 4px;
+    overflow: hidden;
     display: flex;
     justify-content: center;
-    max-height: 68vh;
+    max-height: 70vh;
   }
   .v-modal-stage video {
     width: 100%;
-    max-height: 68vh;
+    max-height: 70vh;
     object-fit: contain;
   }
   .v-modal-note {

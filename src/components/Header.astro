@@ -7,7 +7,7 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="wordmark" aria-label={`${site.name} - home`}>
-      {site.wordmark}
+      {site.name}
     </a>
 
     <nav aria-label="Main">
@@ -34,8 +34,8 @@ const path = Astro.url.pathname;
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(11 13 12 / 0.92);
-    border-bottom: 1px solid rgb(241 239 232 / 0.08);
+    background: rgb(9 11 10 / 0.86);
+    border-bottom: 1px solid var(--line);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     view-transition-name: site-header;
@@ -49,30 +49,35 @@ const path = Astro.url.pathname;
   }
   .wordmark {
     font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 13.5px;
-    letter-spacing: 0.06em;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    color: var(--cream);
     white-space: nowrap;
+    transition: color 200ms;
+  }
+  .wordmark:hover {
+    color: var(--sage-bright);
   }
   ul {
     display: flex;
-    gap: clamp(16px, 2.6vw, 32px);
+    gap: clamp(16px, 2.8vw, 34px);
   }
   .nav-link {
-    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bone-dim);
-    transition: color 240ms;
+    transition: color 200ms;
   }
   .nav-link:hover,
   .nav-link[aria-current='page'] {
-    color: var(--bone);
+    color: var(--cream);
   }
   .nav-link[aria-current='page'] {
     color: var(--sage-bright);
@@ -80,14 +85,14 @@ const path = Astro.url.pathname;
 
   @media (max-width: 520px) {
     .wordmark {
-      font-size: 12px;
+      font-size: 20px;
     }
     ul {
-      gap: 14px;
+      gap: 13px;
     }
     .nav-link {
-      font-size: 10px;
-      letter-spacing: 0.1em;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
     }
   }
 </style>

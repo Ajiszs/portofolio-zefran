@@ -94,6 +94,8 @@ const creativeWork = {
 
       <div class="p-intro">
         <p class="meta p-count">
+          <a href="/work/" class="p-back">← Work</a>
+          <span class="p-sep" aria-hidden="true">·</span>
           <span class="num">{pad(number)}</span> / {pad(total)}
           {data.placeholder && <span class="tag">Placeholder</span>}
         </p>
@@ -216,6 +218,13 @@ const creativeWork = {
   .is-landscape .p-cover {
     grid-column: 1 / -1;
   }
+  @media (min-width: 761px) {
+    .is-landscape .p-cover :global(.photo) {
+      aspect-ratio: auto !important;
+      height: min(56svh, 520px);
+      width: 100%;
+    }
+  }
   .is-landscape .p-intro {
     grid-column: 1 / -1;
     display: grid;
@@ -256,17 +265,33 @@ const creativeWork = {
     gap: 28px;
   }
 
+  .p-cover :global(.photo),
+  .closing :global(.photo) {
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
   .p-title {
-    font-size: clamp(40px, 6.4vw, 112px);
+    font-size: clamp(38px, 5.2vw, 82px);
+    line-height: 0.98;
     overflow-wrap: anywhere;
   }
   .is-portrait .p-title {
-    font-size: clamp(36px, 4.4vw, 76px);
+    font-size: clamp(36px, 4.2vw, 68px);
   }
   .p-count {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     align-items: center;
+  }
+  .p-back {
+    color: var(--bone-dim);
+    transition: color 200ms;
+  }
+  .p-back:hover {
+    color: var(--sage-bright);
+  }
+  .p-sep {
+    color: var(--bone-faint);
   }
   .tag {
     margin-left: 10px;
@@ -368,6 +393,7 @@ const creativeWork = {
   }
   .next-thumb {
     grid-column: 11 / span 2;
+    border-radius: var(--radius);
     overflow: hidden;
   }
   .next-thumb :global(img) {
